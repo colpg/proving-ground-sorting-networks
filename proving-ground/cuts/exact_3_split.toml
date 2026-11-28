@@ -1,0 +1,4 @@
+id = "exact_3_split"
+parent = "exact_3"
+children = ["up_3", "low_3"]
+theorem = "Sorting.exact_3_split"

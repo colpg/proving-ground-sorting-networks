@@ -1,0 +1,4 @@
+id = "exact_6_split"
+parent = "exact_6"
+children = ["up_6", "low_6"]
+theorem = "Sorting.exact_6_split"

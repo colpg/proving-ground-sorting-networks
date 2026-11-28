@@ -1,0 +1,4 @@
+id = "exact_8_split"
+parent = "exact_8"
+children = ["up_8", "low_8"]
+theorem = "Sorting.exact_8_split"

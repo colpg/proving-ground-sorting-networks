@@ -1,0 +1,15 @@
+id = "exact_13"
+kind = "settle"
+theorem = "Sorting.exact_13"
+statement = "Sorting.exact_13.Statement"
+level = "hard"
+places = 3
+uses = []
+fidelity = "unreviewed"
+note = "It has a cut into the network and the lower bound. This is the value a 2026 preprint claims; see `s13_ge_45`."
+
+[source]
+id = "B. Dobbelaere, Smallest and fastest sorting networks for a given number of inputs"
+address = "https://bertdobbelaere.github.io/sorting_networks.html"
+open_checked = "2026-11-28"
+in_words = "Sorting every list of 13 natural numbers takes exactly 45 comparators in standard form: that many are enough, and one fewer is not."

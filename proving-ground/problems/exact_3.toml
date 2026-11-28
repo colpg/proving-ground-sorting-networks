@@ -1,0 +1,15 @@
+id = "exact_3"
+kind = "settle"
+theorem = "Sorting.exact_3"
+statement = "Sorting.exact_3.Statement"
+level = "solid"
+places = 2
+uses = []
+fidelity = "unreviewed"
+note = "It has a cut into the network and the lower bound. This value is established in the literature."
+
+[source]
+id = "B. Dobbelaere, Smallest and fastest sorting networks for a given number of inputs"
+address = "https://bertdobbelaere.github.io/sorting_networks.html"
+open_checked = "2026-11-28"
+in_words = "Sorting every list of 3 natural numbers takes exactly 3 comparators in standard form: that many are enough, and one fewer is not."

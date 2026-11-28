@@ -1,0 +1,4 @@
+id = "exact_7_split"
+parent = "exact_7"
+children = ["up_7", "low_7"]
+theorem = "Sorting.exact_7_split"

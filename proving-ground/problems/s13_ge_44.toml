@@ -1,0 +1,15 @@
+id = "s13_ge_44"
+kind = "settle"
+theorem = "Sorting.s13_ge_44"
+statement = "Sorting.s13_ge_44.Statement"
+level = "hard"
+places = 3
+uses = []
+fidelity = "unreviewed"
+note = "Not established as far as the maintainer knows. The reference table listed this bound from April 2025 and withdrew it on 20 November 2026, naming an error in the proof it rested on. A preprint by T. S. Tomar (hexagon:2610.00549, version 3, its text dated 25 November 2026) claims S(13) = 45, by computer searches whose certificate is checked by a separate verifier and by a proof in Lean 4. The maintainer read its abstract and introduction and checked nothing in it. The reference table listed 43 as the lower bound for 13 values on 2026-11-28. Prove it, or refute it with a network of 43 comparators. `native_decide` is not accepted: it adds an axiom the goal does not permit."
+
+[source]
+id = "T. S. Tomar, Sorting networks on 13 inputs need 45 comparators (preprint, 2026)"
+address = "https://hexagonmath.org/2610.00549"
+open_checked = "2026-11-28"
+in_words = "No network of at most 43 comparators in standard form sorts every list of 13 natural numbers."

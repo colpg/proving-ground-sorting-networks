@@ -1,0 +1,15 @@
+id = "beat_16"
+kind = "settle"
+theorem = "Sorting.beat_16"
+statement = "Sorting.beat_16.Statement"
+level = "open"
+places = 3
+uses = ["bits_sound"]
+fidelity = "unreviewed"
+note = "Open: nobody is known to have a network this small, and nobody is known to have ruled one out. A proof is a network; with `bits_sound` the kernel checks it in under a second. A refutation shows that the published network of 60 comparators is the smallest possible. Record read on 2026-11-28; look for a later one before you spend time. `native_decide` is not accepted: it adds an axiom the goal does not permit."
+
+[source]
+id = "B. Dobbelaere, Smallest and fastest sorting networks for a given number of inputs"
+address = "https://bertdobbelaere.github.io/sorting_networks.html"
+open_checked = "2026-11-28"
+in_words = "Some network of at most 59 comparators, each in standard form, sorts every list of 16 natural numbers."

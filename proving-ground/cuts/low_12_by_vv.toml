@@ -1,0 +1,4 @@
+id = "low_12_by_vv"
+parent = "low_12"
+children = ["vv", "low_11"]
+theorem = "Sorting.low_12_by_vv"

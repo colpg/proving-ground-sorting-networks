@@ -1,0 +1,15 @@
+id = "low_9"
+kind = "settle"
+theorem = "Sorting.low_9"
+statement = "Sorting.low_9.Statement"
+level = "hard"
+places = 2
+uses = []
+fidelity = "unreviewed"
+note = "Established by Codish, Cruz-Filipe, Frank and Schneider-Kamp (2014), by a large computation. Van Voorhis's bound gives only 23 from the case before, so this is a leaf: it needs an argument or a search of its own. The published proofs for this size are computations far larger than a kernel can repeat as they stand. Prove it, or refute it with a network. `native_decide` is not accepted: it adds an axiom the goal does not permit."
+
+[source]
+id = "B. Dobbelaere, Smallest and fastest sorting networks for a given number of inputs"
+address = "https://bertdobbelaere.github.io/sorting_networks.html"
+open_checked = "2026-11-28"
+in_words = "No network of at most 24 comparators in standard form sorts every list of 9 natural numbers."

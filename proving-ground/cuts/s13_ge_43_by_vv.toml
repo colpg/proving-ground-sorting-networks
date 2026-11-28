@@ -1,0 +1,4 @@
+id = "s13_ge_43_by_vv"
+parent = "s13_ge_43"
+children = ["vv", "low_12"]
+theorem = "Sorting.s13_ge_43_by_vv"

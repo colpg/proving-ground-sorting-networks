@@ -1,0 +1,4 @@
+id = "exact_13_split"
+parent = "exact_13"
+children = ["up_13", "s13_ge_45"]
+theorem = "Sorting.exact_13_split"

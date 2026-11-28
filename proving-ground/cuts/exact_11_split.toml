@@ -1,0 +1,4 @@
+id = "exact_11_split"
+parent = "exact_11"
+children = ["up_11", "low_11"]
+theorem = "Sorting.exact_11_split"

@@ -1,0 +1,13 @@
+id = "zero_one"
+kind = "prove"
+theorem = "Sorting.zero_one"
+statement = "Sorting.zero_one.Statement"
+level = "solid"
+places = 2
+uses = []
+fidelity = "confirmed"
+note = "The classical argument: if two outputs come out in the wrong order, replace every value by 1 if it is at least the larger of the two and by 0 otherwise. That replacement commutes with every comparator, so the same two outputs are in the wrong order on a list of zeros and ones. The statement holds for every list of comparators, in standard form or not. The maintainer proved this in Lean on 2026-11-28 and holds the proof back, because the problem is here to be answered; the README gives the SHA-256 of the proof file."
+
+[source]
+id = "D. E. Knuth, The Art of Computer Programming, volume 3, section 5.3.4, Theorem Z"
+in_words = "If a network sorts every list of n zeros and ones, it sorts every list of n natural numbers."

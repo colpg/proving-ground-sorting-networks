@@ -1,0 +1,4 @@
+id = "exact_2_split"
+parent = "exact_2"
+children = ["up_2", "low_2"]
+theorem = "Sorting.exact_2_split"

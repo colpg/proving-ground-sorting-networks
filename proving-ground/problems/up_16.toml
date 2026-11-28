@@ -1,0 +1,15 @@
+id = "up_16"
+kind = "construct"
+theorem = "Sorting.up_16"
+statement = "Sorting.up_16.Statement"
+level = "solid"
+places = 1
+uses = ["bits_sound"]
+fidelity = "confirmed"
+note = "An answer gives the network. With `bits_sound` the kernel then runs the fast test, which takes under a second. Networks of this size are published (the table at the source address links them), and nobody is known to have a smaller one. A comparator must name two wires of the network, the lower-numbered first. The maintainer checked a published network of this size in these definitions; judging the answer took 17 seconds on the maintainer's machine."
+
+[source]
+id = "B. Dobbelaere, Smallest and fastest sorting networks for a given number of inputs"
+address = "https://bertdobbelaere.github.io/sorting_networks.html"
+open_checked = "2026-11-28"
+in_words = "Some network of at most 60 comparators, each in standard form, sorts every list of 16 natural numbers."

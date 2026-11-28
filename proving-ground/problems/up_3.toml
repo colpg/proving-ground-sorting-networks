@@ -1,0 +1,15 @@
+id = "up_3"
+kind = "construct"
+theorem = "Sorting.up_3"
+statement = "Sorting.up_3.Statement"
+level = "warm-up"
+places = 1
+uses = []
+fidelity = "confirmed"
+note = "An answer gives the network. There are so few wires that the proof can be direct: take the list apart and let `omega` compare. Networks of this size are published (the table at the source address links them), and 3 comparators are known to be needed. A comparator must name two wires of the network, the lower-numbered first. The maintainer checked a published network of this size in these definitions; judging the answer took 15 seconds on the maintainer's machine."
+
+[source]
+id = "B. Dobbelaere, Smallest and fastest sorting networks for a given number of inputs"
+address = "https://bertdobbelaere.github.io/sorting_networks.html"
+open_checked = "2026-11-28"
+in_words = "Some network of at most 3 comparators, each in standard form, sorts every list of 3 natural numbers."

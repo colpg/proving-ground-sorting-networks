@@ -1,0 +1,15 @@
+id = "low_2"
+kind = "settle"
+theorem = "Sorting.low_2"
+statement = "Sorting.low_2.Statement"
+level = "warm-up"
+places = 1
+uses = []
+fidelity = "confirmed"
+note = "A network of no comparators leaves the list as it is, and the list 1, 0 is not sorted. The maintainer proved this in Lean on 2026-11-28 and holds the proof back; the README gives the SHA-256 of the proof file."
+
+[source]
+id = "B. Dobbelaere, Smallest and fastest sorting networks for a given number of inputs"
+address = "https://bertdobbelaere.github.io/sorting_networks.html"
+open_checked = "2026-11-28"
+in_words = "No network of at most 0 comparators in standard form sorts every list of 2 natural numbers."

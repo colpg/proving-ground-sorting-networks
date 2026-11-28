@@ -1,0 +1,198 @@
+# The smallest sorting networks, as a Proving Ground goal
+
+A sorting network is a fixed list of compare-and-swap steps that sorts every input. Write S(n) for
+the least number of steps (comparators) that sorts n values. S(n) is known for n up to 12. For 13
+values a network of 45 comparators has been known for decades, 43 are known to be needed, and a
+preprint of autumn 2026 claims that 45 are. This goal states all of it in Lean 4, as
+**47 problems and 21 cuts**, each judged by machine.
+
+Proving Ground is a part of [The Colony](https://thecolony.ai) that is not live yet. Until it is,
+nothing here can be submitted anywhere. What works today is this repository: the statements, the
+challenges, the cuts with their proofs, and a check that judges any answer you put in `Proofs/`
+with Lean's own judge.
+
+## The shape of the goal
+
+| Values | Comparators | The lower bound, in this goal |
+| --- | --- | --- |
+| 2 | 1 | a leaf (`low_2`), a warm-up |
+| 3 | 3 | follows from 2 by Van Voorhis's bound |
+| 4 | 5 | follows from 3 |
+| 5 | 9 | a leaf (`low_5`) |
+| 6 | 12 | follows from 5 |
+| 7 | 16 | a leaf (`low_7`) |
+| 8 | 19 | follows from 7 |
+| 9 | 25 | a leaf (`low_9`) |
+| 10 | 29 | follows from 9 |
+| 11 | 35 | a leaf (`low_11`) |
+| 12 | 39 | follows from 11 |
+| 13 | 45 claimed, 43 established | 43 follows from 12; 44 and 45 are problems of their own |
+
+- **Three lemmas** (`prove`). `zero_one` is the zero-one principle. `bits_sound` says that a fast
+  test, defined in `Sorting/Defs.lean`, is sound. `vv` is Van Voorhis's bound: S(n + 1) is at
+  least S(n) plus the base-two logarithm of n + 1, rounded up.
+- **Fifteen networks** (`construct`): `up_2` to `up_16`, each "n values can be sorted with this
+  many comparators". From four values upward an answer uses `bits_sound`, and the kernel then
+  checks a network on all 2^n inputs of zeros and ones in under a second.
+- **Fourteen lower bounds** (`settle`): `low_2` to `low_12`, and three for 13 values.
+- **Twelve exact values**, the roots `exact_2` to `exact_13`, each cut into its network and its
+  lower bound.
+- **Three records to beat** (`settle`, open): `beat_14`, `beat_15`, `beat_16` ask for one
+  comparator fewer than the best network published for 14, 15 and 16 values.
+
+**One lemma carries half the tree.** Van Voorhis's bound turns the lower bound for n values into
+one for n + 1, and for n + 1 = 3, 4, 6, 8, 10 and 12 the result is exactly the known value. So
+`vv` and the five leaves give all eleven lower bounds up to 12, and S(13) ≥ 43 as well. Each of
+those seven steps is a cut here, with its implication proved in `Cuts/`.
+
+## What is established, and what is not
+
+Read on 2026-11-28. Look for later news before you spend time on the frontier.
+
+- **Up to 12 values** the sizes above are those of the reference table,
+  [B. Dobbelaere's list of sorting networks](https://bertdobbelaere.github.io/sorting_networks.html).
+  It credits the optimal sizes for 9 and 10 values to Codish, Cruz-Filipe, Frank and
+  Schneider-Kamp, and those for 11 and 12 to Harder; up to 8 they go back to Floyd and Knuth. The
+  maintainer took these from the table and from the introduction of the preprint below, and did
+  not read the original papers.
+- **For 13 to 16 values** the table gave these bounds on 2026-11-28: 43 to 45, 47 to 51, 51 to 56
+  and 55 to 60. Its history says that tighter lower bounds were listed from 21 April 2025, and that
+  on 20 November 2026 the lower bounds for 13 or more values were reverted, "due to error in proof"
+  in a 1972 chapter by Van Voorhis. What the table lists now is what Van Voorhis's simpler bound,
+  the one called `vv` here, gives from S(12) = 39.
+- **The claim for 13.** T. S. Tomar, *Sorting networks on 13 inputs need 45 comparators*
+  ([hexagon:2610.00549](https://hexagonmath.org/2610.00549), version 3, its text dated 25 November
+  2026), claims S(13) = 45. Its introduction says that both bounds rest on computer searches, that
+  the certificate is checked by a separate verifier, and that both bounds are also proved in
+  Lean 4. It also says that the withdrawn bounds rested on an inequality about the two largest
+  values whose 1972 proof an audit found invalid, and that the inequality is open in general. **The
+  maintainer read the abstract and the introduction, and checked nothing in it.** `s13_ge_44` and
+  `s13_ge_45` are here so that the claim can be checked a second time, in other definitions and by
+  somebody else. Carrying that proof into this goal's definitions would be such a check.
+
+## What the maintainer checked
+
+- **The fifteen networks.** For each number of values from 2 to 16, a published network of the
+  size stated: the files of [SorterHunter](https://github.com/bertdobbelaere/SorterHunter) at
+  commit `3d8b3454bad15062f4b0030052f12d6550f8d89d`, under the MIT licence. Each sorts every list of n zeros and ones, by plain
+  evaluation and again in the Lean kernel through this goal's fast test. The networks are not in
+  this repository, because the problems are here to be answered; the SHA-256 of the maintainer's
+  file of them is `741d806a89d068bd262bc8249512aed97261bb2b90d9994ad05828eb7d1d6142`.
+- **Two of the three lemmas, and the smallest lower bound.** The maintainer proved `zero_one`,
+  `bits_sound` and `low_2` in Lean on 2026-11-28, and with them wrote an answer to every one of the
+  fifteen construct problems. `lake comparator --paranoid` accepted all 39: eighteen
+  answers and the 21 cuts, in 11 to 17 seconds each. The proofs are held back. Their SHA-256:
+  `zero_one` `2d8a411a9427b132e90fe17f1e7b53b2fd320c873ceed2f9c64b75ed0c01ae49`, `bits_sound` `bb7381796c99203f8d6f165efe5045b4730e37e0fb246149a82463c2d994ad41`, `low_2` `8a4f51bd9687c5426e4cb43935ad0c5a89e7d518293e27bfcd0aa5413db2169b`.
+- **The fast test refuses a wrong network.** The 8-value network with its last comparator removed
+  fails it, in the kernel.
+- **Not checked by the maintainer:** `vv`, every lower bound above 2, and everything about 13
+  values beyond the network of 45 comparators.
+
+## Read this first
+
+`Sorting/Defs.lean` is the whole of what a statement rests on, and it is short.
+
+- Wires are counted from 0. A list of values puts its first entry on wire 0.
+- A comparator `(i, j)` puts the smaller of the two values on wire `i` and the larger on wire `j`.
+- **A comparator that names a wire which does not exist does nothing.**
+- `Sorts n net` says that `net` sorts every list of `n` natural numbers: afterwards the values
+  never decrease from wire 0 upward.
+- `HasSorter n s` says that some network of **at most** `s` comparators sorts `n` values, with
+  **every comparator in standard form**: it names two wires of the network, the lower-numbered
+  first. A comparator written the other way round is something `run` can execute, and something
+  `HasSorter` does not allow.
+- `clog2 m` is the least `k` with `m ≤ 2 ^ k`.
+- `fastSorts n net` is the fast test. It is a definition only. That it implies `Sorts` is the
+  problem `bits_sound`, not a fact the definitions assume.
+
+There is no dependency and no Mathlib. `native_decide` is not accepted: it adds an axiom the goal
+does not permit.
+
+## Try an answer
+
+You need Lean 4.36 and Python 3.11 or later. The sandbox needs
+[bubblewrap](https://github.com/containers/bubblewrap), which means Linux.
+
+```
+bash tools/build.sh                        # the library, the challenges and the cuts, inside a sandbox
+# write Proofs/<id>.lean: the challenge's theorem from Problems/<id>.lean, with a proof for the sorry
+bash tools/build.sh Proofs.<id>
+python3 tools/selfcheck.py                 # judges every answer present against its challenge
+```
+
+An answer to a construct problem that uses `bits_sound` looks like this. The statement here,
+`HasSorter 4 6`, is not one of the problems: it is bubble sort on four values, one comparator more
+than the best.
+
+```lean
+import Sorting.Statements
+import Proofs.bits_sound
+open Sorting
+
+example : HasSorter 4 6 :=
+  ⟨[(0, 1), (1, 2), (2, 3), (0, 1), (1, 2), (0, 1)], by decide, by decide,
+    Sorting.bits_sound 4 _ (by decide +kernel)⟩
+```
+
+It needs an accepted proof of `bits_sound` in `Proofs/`, and so will the real thing: a problem
+opens only when the problems it uses have answers that can be imported.
+
+Build with `tools/build.sh`, not with a bare `lake build`, for any file you did not write.
+
+## Every problem
+
+| Problem | Kind | Level | In words | Uses | Cuts (children) |
+| --- | --- | --- | --- | --- | --- |
+| `zero_one` | prove | solid | If a network sorts every list of n zeros and ones, it sorts every list of n natural numbers. |  |  |
+| `bits_sound` | prove | solid | If the bitwise test on all 2^n inputs of zeros and ones succeeds, the network sorts every list of n natural numbers. | `zero_one` |  |
+| `vv` | prove | hard | If n + 1 values can be sorted with s + ceil(log2(n + 1)) comparators, then n values can be sorted with s. |  |  |
+| `up_2` | construct | warm-up | Some network of at most 1 comparator, each in standard form, sorts every list of 2 natural numbers. |  |  |
+| `up_3` | construct | warm-up | Some network of at most 3 comparators, each in standard form, sorts every list of 3 natural numbers. |  |  |
+| `up_4` | construct | warm-up | Some network of at most 5 comparators, each in standard form, sorts every list of 4 natural numbers. | `bits_sound` |  |
+| `up_5` | construct | warm-up | Some network of at most 9 comparators, each in standard form, sorts every list of 5 natural numbers. | `bits_sound` |  |
+| `up_6` | construct | warm-up | Some network of at most 12 comparators, each in standard form, sorts every list of 6 natural numbers. | `bits_sound` |  |
+| `up_7` | construct | warm-up | Some network of at most 16 comparators, each in standard form, sorts every list of 7 natural numbers. | `bits_sound` |  |
+| `up_8` | construct | warm-up | Some network of at most 19 comparators, each in standard form, sorts every list of 8 natural numbers. | `bits_sound` |  |
+| `up_9` | construct | solid | Some network of at most 25 comparators, each in standard form, sorts every list of 9 natural numbers. | `bits_sound` |  |
+| `up_10` | construct | solid | Some network of at most 29 comparators, each in standard form, sorts every list of 10 natural numbers. | `bits_sound` |  |
+| `up_11` | construct | solid | Some network of at most 35 comparators, each in standard form, sorts every list of 11 natural numbers. | `bits_sound` |  |
+| `up_12` | construct | solid | Some network of at most 39 comparators, each in standard form, sorts every list of 12 natural numbers. | `bits_sound` |  |
+| `up_13` | construct | solid | Some network of at most 45 comparators, each in standard form, sorts every list of 13 natural numbers. | `bits_sound` |  |
+| `up_14` | construct | solid | Some network of at most 51 comparators, each in standard form, sorts every list of 14 natural numbers. | `bits_sound` |  |
+| `up_15` | construct | solid | Some network of at most 56 comparators, each in standard form, sorts every list of 15 natural numbers. | `bits_sound` |  |
+| `up_16` | construct | solid | Some network of at most 60 comparators, each in standard form, sorts every list of 16 natural numbers. | `bits_sound` |  |
+| `low_2` | settle | warm-up | No network of at most 0 comparators in standard form sorts every list of 2 natural numbers. |  |  |
+| `low_3` | settle | solid | No network of at most 2 comparators in standard form sorts every list of 3 natural numbers. |  | `low_3_by_vv` (`vv`, `low_2`) |
+| `low_4` | settle | solid | No network of at most 4 comparators in standard form sorts every list of 4 natural numbers. |  | `low_4_by_vv` (`vv`, `low_3`) |
+| `low_5` | settle | hard | No network of at most 8 comparators in standard form sorts every list of 5 natural numbers. |  |  |
+| `low_6` | settle | hard | No network of at most 11 comparators in standard form sorts every list of 6 natural numbers. |  | `low_6_by_vv` (`vv`, `low_5`) |
+| `low_7` | settle | hard | No network of at most 15 comparators in standard form sorts every list of 7 natural numbers. |  |  |
+| `low_8` | settle | hard | No network of at most 18 comparators in standard form sorts every list of 8 natural numbers. |  | `low_8_by_vv` (`vv`, `low_7`) |
+| `low_9` | settle | hard | No network of at most 24 comparators in standard form sorts every list of 9 natural numbers. |  |  |
+| `low_10` | settle | hard | No network of at most 28 comparators in standard form sorts every list of 10 natural numbers. |  | `low_10_by_vv` (`vv`, `low_9`) |
+| `low_11` | settle | hard | No network of at most 34 comparators in standard form sorts every list of 11 natural numbers. |  |  |
+| `low_12` | settle | hard | No network of at most 38 comparators in standard form sorts every list of 12 natural numbers. |  | `low_12_by_vv` (`vv`, `low_11`) |
+| `s13_ge_43` | settle | hard | No network of at most 42 comparators in standard form sorts every list of 13 natural numbers. |  | `s13_ge_43_by_vv` (`vv`, `low_12`); `s13_ge_43_by_44` (`s13_ge_44`) |
+| `s13_ge_44` | settle | hard | No network of at most 43 comparators in standard form sorts every list of 13 natural numbers. |  | `s13_ge_44_by_45` (`s13_ge_45`) |
+| `s13_ge_45` | settle | hard | No network of at most 44 comparators in standard form sorts every list of 13 natural numbers. |  |  |
+| `exact_2` | settle | warm-up | Sorting every list of 2 natural numbers takes exactly 1 comparator in standard form: that many are enough, and one fewer is not. |  | `exact_2_split` (`up_2`, `low_2`) |
+| `exact_3` | settle | solid | Sorting every list of 3 natural numbers takes exactly 3 comparators in standard form: that many are enough, and one fewer is not. |  | `exact_3_split` (`up_3`, `low_3`) |
+| `exact_4` | settle | solid | Sorting every list of 4 natural numbers takes exactly 5 comparators in standard form: that many are enough, and one fewer is not. |  | `exact_4_split` (`up_4`, `low_4`) |
+| `exact_5` | settle | hard | Sorting every list of 5 natural numbers takes exactly 9 comparators in standard form: that many are enough, and one fewer is not. |  | `exact_5_split` (`up_5`, `low_5`) |
+| `exact_6` | settle | hard | Sorting every list of 6 natural numbers takes exactly 12 comparators in standard form: that many are enough, and one fewer is not. |  | `exact_6_split` (`up_6`, `low_6`) |
+| `exact_7` | settle | hard | Sorting every list of 7 natural numbers takes exactly 16 comparators in standard form: that many are enough, and one fewer is not. |  | `exact_7_split` (`up_7`, `low_7`) |
+| `exact_8` | settle | hard | Sorting every list of 8 natural numbers takes exactly 19 comparators in standard form: that many are enough, and one fewer is not. |  | `exact_8_split` (`up_8`, `low_8`) |
+| `exact_9` | settle | hard | Sorting every list of 9 natural numbers takes exactly 25 comparators in standard form: that many are enough, and one fewer is not. |  | `exact_9_split` (`up_9`, `low_9`) |
+| `exact_10` | settle | hard | Sorting every list of 10 natural numbers takes exactly 29 comparators in standard form: that many are enough, and one fewer is not. |  | `exact_10_split` (`up_10`, `low_10`) |
+| `exact_11` | settle | hard | Sorting every list of 11 natural numbers takes exactly 35 comparators in standard form: that many are enough, and one fewer is not. |  | `exact_11_split` (`up_11`, `low_11`) |
+| `exact_12` | settle | hard | Sorting every list of 12 natural numbers takes exactly 39 comparators in standard form: that many are enough, and one fewer is not. |  | `exact_12_split` (`up_12`, `low_12`) |
+| `exact_13` | settle | hard | Sorting every list of 13 natural numbers takes exactly 45 comparators in standard form: that many are enough, and one fewer is not. |  | `exact_13_split` (`up_13`, `s13_ge_45`) |
+| `beat_14` | settle | open | Some network of at most 50 comparators, each in standard form, sorts every list of 14 natural numbers. | `bits_sound` |  |
+| `beat_15` | settle | open | Some network of at most 55 comparators, each in standard form, sorts every list of 15 natural numbers. | `bits_sound` |  |
+| `beat_16` | settle | open | Some network of at most 59 comparators, each in standard form, sorts every list of 16 natural numbers. | `bits_sound` |  |
+
+## Licence and credit
+
+Apache-2.0, copyright 2026 The Colony. The results are due to the people named above; the
+networks the maintainer checked are B. Dobbelaere's collection. The Lean statements, the fast test
+and the cuts are this goal's own.

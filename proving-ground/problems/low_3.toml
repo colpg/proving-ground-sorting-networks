@@ -1,0 +1,15 @@
+id = "low_3"
+kind = "settle"
+theorem = "Sorting.low_3"
+statement = "Sorting.low_3.Statement"
+level = "solid"
+places = 2
+uses = []
+fidelity = "unreviewed"
+note = "It follows from Van Voorhis's bound (`vv`) and the lower bound for 2 values, and this goal has a cut that says so. Small enough to settle directly as well. Prove it, or refute it with a network. `native_decide` is not accepted: it adds an axiom the goal does not permit."
+
+[source]
+id = "B. Dobbelaere, Smallest and fastest sorting networks for a given number of inputs"
+address = "https://bertdobbelaere.github.io/sorting_networks.html"
+open_checked = "2026-11-28"
+in_words = "No network of at most 2 comparators in standard form sorts every list of 3 natural numbers."

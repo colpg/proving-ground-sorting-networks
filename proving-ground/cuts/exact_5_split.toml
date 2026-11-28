@@ -1,0 +1,4 @@
+id = "exact_5_split"
+parent = "exact_5"
+children = ["up_5", "low_5"]
+theorem = "Sorting.exact_5_split"

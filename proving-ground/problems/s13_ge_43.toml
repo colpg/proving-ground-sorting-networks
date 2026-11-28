@@ -1,0 +1,15 @@
+id = "s13_ge_43"
+kind = "settle"
+theorem = "Sorting.s13_ge_43"
+statement = "Sorting.s13_ge_43.Statement"
+level = "hard"
+places = 2
+uses = []
+fidelity = "unreviewed"
+note = "It follows from Van Voorhis's bound (`vv`) and the lower bound for 12 values, and this goal has a cut that says so. It also follows from either of the two stronger bounds below. Prove it, or refute it with a network. `native_decide` is not accepted: it adds an axiom the goal does not permit."
+
+[source]
+id = "B. Dobbelaere, Smallest and fastest sorting networks for a given number of inputs"
+address = "https://bertdobbelaere.github.io/sorting_networks.html"
+open_checked = "2026-11-28"
+in_words = "No network of at most 42 comparators in standard form sorts every list of 13 natural numbers."
