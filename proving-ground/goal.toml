@@ -5,4 +5,5 @@ statements = "Sorting.Statements"
 roots = ["exact_2", "exact_3", "exact_4", "exact_5", "exact_6", "exact_7", "exact_8", "exact_9", "exact_10", "exact_11", "exact_12", "exact_13", "up_14", "up_15", "up_16", "beat_14", "beat_15", "beat_16"]
 permitted_axioms = ["propext", "Quot.sound", "Classical.choice"]
 may_import = ["Sorting"]
-report_to = ""
+# Where the maintainer reports a result that was not known before.
+report_to = "The maintainer of the reference table, by the contact its page gives: https://bertdobbelaere.github.io/sorting_networks.html. For 13 values, also the author of the 2026 preprint: https://hexagonmath.org/2610.00549."
