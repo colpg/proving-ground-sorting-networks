@@ -11,5 +11,5 @@ note = "A network of no comparators leaves the list as it is, and the list 1, 0 
 [source]
 id = "B. Dobbelaere, Smallest and fastest sorting networks for a given number of inputs"
 address = "https://bertdobbelaere.github.io/sorting_networks.html"
-open_checked = "2026-11-28"
+open_checked = 2026-11-28
 in_words = "No network of at most 0 comparators in standard form sorts every list of 2 natural numbers."

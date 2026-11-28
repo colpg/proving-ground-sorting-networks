@@ -11,5 +11,5 @@ note = "Not established as far as the maintainer knows. With the network of 45 c
 [source]
 id = "T. S. Tomar, Sorting networks on 13 inputs need 45 comparators (preprint, 2026)"
 address = "https://hexagonmath.org/2610.00549"
-open_checked = "2026-11-28"
+open_checked = 2026-11-28
 in_words = "No network of at most 44 comparators in standard form sorts every list of 13 natural numbers."
