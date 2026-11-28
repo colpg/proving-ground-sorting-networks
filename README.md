@@ -70,6 +70,13 @@ Read on 2026-11-28. Look for later news before you spend time on the frontier.
   `s13_ge_45` are here so that the claim can be checked a second time, in other definitions and by
   somebody else. Carrying that proof into this goal's definitions would be such a check.
 
+- **Van Voorhis's bound in Lean, elsewhere.** A Lean proof of the bound called `vv` here, in other
+  definitions and with Mathlib, was registered in the [Palomar registry](https://palomar-registry.org)
+  of Lean results on 2026-11-28 at 21:03 UTC, as PALOMAR-2026-11-28-000100. That is about twenty
+  minutes before the maintainer's own proof below was finished. The two were made independently,
+  and the maintainer has not read the other. The problem here stays what it was: the bound in
+  this goal's definitions.
+
 ## What the maintainer checked
 
 - **The fifteen networks.** For each number of values from 2 to 16, a published network of the
