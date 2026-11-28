@@ -6,7 +6,7 @@ level = "warm-up"
 places = 1
 uses = []
 fidelity = "confirmed"
-note = "An answer gives the network. There are so few wires that the proof can be direct: take the list apart and let `omega` compare. Networks of this size are published (the table at the source address links them), and 1 comparators are known to be needed. A comparator must name two wires of the network, the lower-numbered first. The maintainer checked a published network of this size in these definitions; judging the answer took 13 seconds on the maintainer's machine."
+note = "An answer gives the network. There are so few wires that the proof can be direct: take the list apart and let `omega` compare. Networks of this size are published (the table at the source address links them), and 1 comparators are known to be needed. A comparator must name two wires of the network, the lower-numbered first. The maintainer checked a published network of this size in these definitions, and Lean's judge accepted the answer."
 
 [source]
 id = "B. Dobbelaere, Smallest and fastest sorting networks for a given number of inputs"

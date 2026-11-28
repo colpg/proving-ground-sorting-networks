@@ -5,8 +5,8 @@ statement = "Sorting.vv.Statement"
 level = "hard"
 places = 3
 uses = []
-fidelity = "unreviewed"
-note = "Van Voorhis (1972): S(n + 1) is at least S(n) plus the base-two logarithm of n + 1, rounded up. The argument follows the largest value: for some input wire it meets at least that many comparators on its way to the last wire, and deleting them leaves a network that sorts the other n values. That network is not in standard form, so a proof here also needs the classical step that turns any sorting network of comparators into one in standard form of the same size. Six of this goal's lower bounds follow from this problem by a cut, and so does S(13) ≥ 43. The maintainer has not proved it in Lean."
+fidelity = "confirmed"
+note = "Van Voorhis (1972): S(n + 1) is at least S(n) plus the base-two logarithm of n + 1, rounded up. The argument follows the largest value: for some input wire it meets at least that many comparators on its way to the last wire, and deleting them leaves a network that sorts the other n values. That network is not in standard form, so a proof here also needs the classical step that turns any sorting network of comparators into one in standard form of the same size. Six of this goal's lower bounds follow from this problem by a cut, and so does S(13) ≥ 43. The maintainer proved this in Lean on 2026-11-28 and holds the proof back, because the problem is here to be answered; the README gives the SHA-256 of the proof file."
 
 [source]
 id = "D. C. Van Voorhis, An improved lower bound for sorting networks, IEEE Transactions on Computers C-21 (1972)"

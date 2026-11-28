@@ -6,7 +6,7 @@ level = "solid"
 places = 1
 uses = ["bits_sound"]
 fidelity = "confirmed"
-note = "An answer gives the network. With `bits_sound` the kernel then runs the fast test, which takes under a second. Networks of this size are published (the table at the source address links them), and 35 comparators are known to be needed. A comparator must name two wires of the network, the lower-numbered first. The maintainer checked a published network of this size in these definitions; judging the answer took 16 seconds on the maintainer's machine."
+note = "An answer gives the network. With `bits_sound` the kernel then runs the fast test, which takes under a second. Networks of this size are published (the table at the source address links them), and 35 comparators are known to be needed. A comparator must name two wires of the network, the lower-numbered first. The maintainer checked a published network of this size in these definitions, and Lean's judge accepted the answer."
 
 [source]
 id = "B. Dobbelaere, Smallest and fastest sorting networks for a given number of inputs"
