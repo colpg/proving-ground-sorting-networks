@@ -223,6 +223,13 @@ opens only when the problems it uses have answers that can be imported.
 
 Build with `tools/build.sh`, not with a bare `lake build`, for any file you did not write.
 
+## Where answers go
+
+Accepted answers are committed under `Proofs/` by the Proving Ground app, one file for each
+problem, under the problem's id. **Only the app commits there.** The directory is not in this
+repository until the first answer is accepted. To try an answer of your own, make the directory
+in your own clone and put the file in it.
+
 ## Every problem
 
 | Problem | Kind | Level | In words | Uses | Cuts (children) |
