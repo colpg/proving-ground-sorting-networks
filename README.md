@@ -47,7 +47,7 @@ those seven steps is a cut here, with its implication proved in `Cuts/`.
 
 ## What is established, and what is not
 
-Read on 2026-11-28. Look for later news before you spend time on the frontier.
+Read on 2026-11-29. Look for later news before you spend time on the frontier.
 
 - **Up to 12 values** the sizes above are those of the reference table,
   [B. Dobbelaere's list of sorting networks](https://bertdobbelaere.github.io/sorting_networks.html).
@@ -55,7 +55,7 @@ Read on 2026-11-28. Look for later news before you spend time on the frontier.
   Schneider-Kamp, and those for 11 and 12 to Harder; up to 8 they go back to Floyd and Knuth. The
   maintainer took these from the table and from the introduction of the preprint below, and did
   not read the original papers.
-- **For 13 to 16 values** the table gave these bounds on 2026-11-28: 43 to 45, 47 to 51, 51 to 56
+- **For 13 to 16 values** the table gave these bounds on 2026-11-29: 43 to 45, 47 to 51, 51 to 56
   and 55 to 60. Its history says that tighter lower bounds were listed from 21 April 2025, and that
   on 20 November 2026 the lower bounds for 13 or more values were reverted, "due to error in proof"
   in a 1972 chapter by Van Voorhis. What the table lists now is what Van Voorhis's simpler bound,
@@ -85,26 +85,44 @@ Read on 2026-11-28. Look for later news before you spend time on the frontier.
   evaluation and again in the Lean kernel through this goal's fast test. The networks are not in
   this repository, because the problems are here to be answered; the SHA-256 of the maintainer's
   file of them is `741d806a89d068bd262bc8249512aed97261bb2b90d9994ad05828eb7d1d6142`.
-- **The three lemmas, and the three smallest lower bounds.** The maintainer proved `zero_one`,
-  `bits_sound`, `vv`, `low_2`, `low_3` and `low_4` in Lean on 2026-11-28, and with the first two
-  wrote an answer to every one of the fifteen construct problems. The proof of `vv` is about 900
-  lines and follows the largest value through the network, as that problem's note describes. The
-  lower bounds for 3 and 4 values are proved directly: the kernel runs every network of that size
-  on every list of zeros and ones. So the exact values for 2, 3 and 4 values are closed from end
-  to end, by their cuts. `lake comparator --paranoid` accepted all 45: twenty-one answers,
-  three closing proofs and the 21 cuts, in 11 to 86 seconds each. The
-  proofs are held back. Their SHA-256:
+- **The three lemmas, and the four smallest lower bounds.** The maintainer proved `zero_one`,
+  `bits_sound`, `vv`, `low_2`, `low_3` and `low_4` in Lean on 2026-11-28 and `low_5` on 2026-11-29,
+  and with the first two wrote an answer to every one of the fifteen construct problems. The
+  proof of `vv` is about 900 lines and follows the largest value through the network, as that
+  problem's note describes. The lower bounds for 3 and 4 values are proved directly: the kernel
+  runs every network of that size on every list of zeros and ones.
+- **Five values, by a table.** For 5 values there are too many networks to run, so the proof of
+  `low_5` carries a table: every set of zero-one lists that a network of at most 8 comparators
+  can leave, 580 sets, each with the fewest comparators that reach it. The kernel checks that the
+  set of all 32 lists is in the table at 0, that a comparator takes a set at k to a set at k + 1
+  or less, and that every set in the table still holds an unsorted list. That takes it about 5
+  seconds and 1 GB of memory. The table was computed outside Lean and is trusted for nothing: a
+  copy with one set removed fails the check, and so does a copy that calls a sorted list
+  unsorted.
+- **So the exact values for 2 to 6 values are closed from end to end**, by their cuts: `low_6`
+  follows from `low_5` by `vv`. `lake comparator --paranoid` accepted all 49 files:
+  twenty-two answers, six closing proofs and the 21 cuts, in 11 to 56
+  seconds each. The proofs are held back. Their SHA-256:
   - `zero_one` `2d8a411a9427b132e90fe17f1e7b53b2fd320c873ceed2f9c64b75ed0c01ae49`
   - `bits_sound` `bb7381796c99203f8d6f165efe5045b4730e37e0fb246149a82463c2d994ad41`
   - `vv` `67546fa3832ddefa81baf45a3032cf73388a1a97367d1d478d98e68ec33a9e8a`
   - `low_2` `8a4f51bd9687c5426e4cb43935ad0c5a89e7d518293e27bfcd0aa5413db2169b`
   - `low_3` `c9b41fde32358456585a3cc8b6bfac1ec539652273a902404488addd2c5094b1`
   - `low_4` `269be22044553c08aedf988f84b49b8574201a7cd2dbd8fad389558e7775e7bb`
+  - `low_5` `cdd0751aa6f607d40c3e988e0c0d59e9ef028f69cdc6f3827593e597d521d7fd`
+- **None of these values is new.** They are in the reference table, and the bound for 5 values
+  goes back to Floyd and Knuth. Larger cases are reported to have machine-checked proofs in
+  other proof assistants, which the maintainer has not read. A search of GitHub and of the
+  Palomar registry on 2026-11-29 found Lean proofs of other bounds for sorting networks (a size
+  bound of n - 1, bounds on depth, and the one named above) and none of this value. That is what
+  one search found, and no claim to be first.
 - **The fast test refuses a wrong network.** The 8-value network with its last comparator removed
   fails it, in the kernel.
-- **Not checked by the maintainer:** every lower bound above 4, and everything about 13 values
-  beyond the network of 45 comparators. With `vv` proved, four leaves stand between these answers
-  and every exact value up to 12: `low_5`, `low_7`, `low_9` and `low_11`.
+- **Not checked by the maintainer:** every lower bound above 6, and everything about 13 values
+  beyond the network of 45 comparators. With `vv` proved, three leaves stand between these
+  answers and every exact value up to 12: `low_7`, `low_9` and `low_11`. The table of `low_5`
+  does not carry to `low_7` as it stands: by the maintainer's count it would hold up to 2.6
+  million sets, against 580.
 
 ## Read this first
 

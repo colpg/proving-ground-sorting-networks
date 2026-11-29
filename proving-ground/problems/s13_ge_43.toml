@@ -11,5 +11,5 @@ note = "It follows from Van Voorhis's bound (`vv`) and the lower bound for 12 va
 [source]
 id = "B. Dobbelaere, Smallest and fastest sorting networks for a given number of inputs"
 address = "https://bertdobbelaere.github.io/sorting_networks.html"
-open_checked = 2026-11-28
+open_checked = 2026-11-29
 in_words = "No network of at most 42 comparators in standard form sorts every list of 13 natural numbers."
