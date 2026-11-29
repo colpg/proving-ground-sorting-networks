@@ -6,4 +6,11 @@ roots = ["exact_2", "exact_3", "exact_4", "exact_5", "exact_6", "exact_7", "exac
 permitted_axioms = ["propext", "Quot.sound", "Classical.choice"]
 may_import = ["Sorting"]
 # Where the maintainer reports a result that was not known before.
-report_to = "The maintainer of the reference table, by the contact its page gives: https://bertdobbelaere.github.io/sorting_networks.html. For 13 values, also the author of the 2026 preprint: https://hexagonmath.org/2610.00549."
+# The reference table, whose page gives its maintainer's contact; the registry Leaps in Bounds, which takes a
+# certificate for a bound; the registry of Lean results that other lists read; and, for 13 values, the 2026 preprint.
+report_to = [
+  { kind = "page", address = "https://bertdobbelaere.github.io/sorting_networks.html" },
+  { kind = "registry", address = "https://github.com/daniel-munro/leaps-in-bounds" },
+  { kind = "registry", address = "https://palomar-registry.org" },
+  { kind = "page", address = "https://hexagonmath.org/2610.00549" },
+]

@@ -184,6 +184,7 @@ What you need on your own machine:
   in a few seconds.
 - **Python 3.11 or later**, for the two tools.
 - **[bubblewrap](https://github.com/containers/bubblewrap)** for the sandbox, which means Linux.
+  Release 0.5.0 or later: the build script uses the option `--clearenv`, which came with it.
   `bash tools/build.sh --check-sandbox` says whether the sandbox can start on your machine. On
   Ubuntu 24.04 as it comes it cannot: that system lets a program without privileges make a user
   namespace only if an AppArmor profile allows that program, and it has none for bubblewrap.
