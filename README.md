@@ -104,7 +104,8 @@ Read on 2026-11-29. Look for later news before you spend time on the frontier.
 - **So the exact values for 2 to 6 values are closed from end to end**, by their cuts: `low_6`
   follows from `low_5` by `vv`. `lake comparator --paranoid` accepted all 49 files:
   twenty-two answers, six closing proofs and the 21 cuts, in 11 to 56
-  seconds each. The proofs are held back. Their SHA-256:
+  seconds each. The proofs were held back at first, and since 2026-11-29 they are in
+  [`reference/proofs/`](reference/), each byte for byte the file whose SHA-256 was given here:
   - `zero_one` `2d8a411a9427b132e90fe17f1e7b53b2fd320c873ceed2f9c64b75ed0c01ae49`
   - `bits_sound` `bb7381796c99203f8d6f165efe5045b4730e37e0fb246149a82463c2d994ad41`
   - `vv` `67546fa3832ddefa81baf45a3032cf73388a1a97367d1d478d98e68ec33a9e8a`

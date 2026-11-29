@@ -6,7 +6,7 @@ level = "solid"
 places = 2
 uses = []
 fidelity = "unreviewed"
-note = "It follows from Van Voorhis's bound (`vv`) and the lower bound for 2 values, and this goal has a cut that says so. Small enough to settle directly as well. Prove it, or refute it with a network. `native_decide` is not accepted: it adds an axiom the goal does not permit. The maintainer proved this in Lean on 2026-11-28, directly: the kernel runs every network of that size on every list of zeros and ones, and holds the proof back; the README gives the SHA-256 of the proof file."
+note = "It follows from Van Voorhis's bound (`vv`) and the lower bound for 2 values, and this goal has a cut that says so. Small enough to settle directly as well. Prove it, or refute it with a network. `native_decide` is not accepted: it adds an axiom the goal does not permit. The maintainer proved this in Lean on 2026-11-28, directly: the kernel runs every network of that size on every list of zeros and ones, and published the proof on 2026-11-29, in reference/proofs/ of this repository. The problem stays open here until an answer to it has been judged."
 
 [source]
 id = "B. Dobbelaere, Smallest and fastest sorting networks for a given number of inputs"

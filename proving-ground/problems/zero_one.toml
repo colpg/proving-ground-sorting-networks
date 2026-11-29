@@ -6,7 +6,7 @@ level = "solid"
 places = 2
 uses = []
 fidelity = "unreviewed"
-note = "The classical argument: if two outputs come out in the wrong order, replace every value by 1 if it is at least the larger of the two and by 0 otherwise. That replacement commutes with every comparator, so the same two outputs are in the wrong order on a list of zeros and ones. The statement holds for every list of comparators, in standard form or not. The maintainer proved this in Lean on 2026-11-28 and holds the proof back, because the problem is here to be answered; the README gives the SHA-256 of the proof file."
+note = "The classical argument: if two outputs come out in the wrong order, replace every value by 1 if it is at least the larger of the two and by 0 otherwise. That replacement commutes with every comparator, so the same two outputs are in the wrong order on a list of zeros and ones. The statement holds for every list of comparators, in standard form or not. The maintainer proved this in Lean on 2026-11-28 and published the proof on 2026-11-29, in reference/proofs/ of this repository. The problem stays open here until an answer to it has been judged."
 
 [source]
 id = "D. E. Knuth, The Art of Computer Programming, volume 3, section 5.3.4, Theorem Z"

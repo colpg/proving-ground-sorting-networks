@@ -6,7 +6,7 @@ level = "warm-up"
 places = 1
 uses = []
 fidelity = "unreviewed"
-note = "A network of no comparators leaves the list as it is, and the list 1, 0 is not sorted. The maintainer proved this in Lean on 2026-11-28 and holds the proof back; the README gives the SHA-256 of the proof file."
+note = "A network of no comparators leaves the list as it is, and the list 1, 0 is not sorted. The maintainer proved this in Lean on 2026-11-28 and published the proof on 2026-11-29, in reference/proofs/ of this repository. The problem stays open here until an answer to it has been judged."
 
 [source]
 id = "B. Dobbelaere, Smallest and fastest sorting networks for a given number of inputs"
