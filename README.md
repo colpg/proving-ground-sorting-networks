@@ -146,8 +146,22 @@ does not permit.
 
 ## Try an answer
 
-You need Lean 4.36 and Python 3.11 or later. The sandbox needs
-[bubblewrap](https://github.com/containers/bubblewrap), which means Linux.
+What you need on your own machine:
+
+- **Lean 4.36.0, exactly.** `lean-toolchain` pins it. With
+  [elan](https://github.com/leanprover/elan) installed, the first `lake` command fetches that
+  release. An answer is judged with it and with no other.
+- **This repository at the commit your problem names.** Clone
+  `https://github.com/colpg/proving-ground-sorting-networks` and check that commit out. A challenge can differ from one
+  commit to the next.
+- **No dependencies.** There is no build cache to fetch, and the library builds from a fresh clone
+  in a few seconds.
+- **Python 3.11 or later**, for the two tools.
+- **[bubblewrap](https://github.com/containers/bubblewrap)** for the sandbox, which means Linux.
+  `bash tools/build.sh --check-sandbox` says whether the sandbox can start on your machine. On
+  Ubuntu 24.04 as it comes it cannot. Where it cannot, work inside a container or a virtual
+  machine. `python3 tools/selfcheck.py --no-sandbox` exists, and it builds every file in `Proofs/`
+  and `Cuts/` with no protection at all: it is for a copy in which every such file is your own.
 
 ```
 bash tools/build.sh                        # the library, the challenges and the cuts, inside a sandbox
