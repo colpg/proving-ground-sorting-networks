@@ -5,7 +5,7 @@ statement = "Sorting.bits_sound.Statement"
 level = "solid"
 places = 2
 uses = ["zero_one"]
-fidelity = "confirmed"
+fidelity = "unreviewed"
 note = "`fastSorts` runs the network once on all 2^n lists of zeros and ones together: wire i holds one number whose bit k is the value on wire i when the input is the binary expansion of k. An answer may use the zero-one principle (`zero_one`). Every construct problem of this goal from four values upward uses this one, so that the kernel has 60 steps to run for sixteen values and not 60 times 65,536. The maintainer proved this in Lean on 2026-11-28 and holds the proof back, because the problem is here to be answered; the README gives the SHA-256 of the proof file."
 
 [source]

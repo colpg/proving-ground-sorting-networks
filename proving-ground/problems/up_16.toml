@@ -5,7 +5,7 @@ statement = "Sorting.up_16.Statement"
 level = "solid"
 places = 1
 uses = ["bits_sound"]
-fidelity = "confirmed"
+fidelity = "unreviewed"
 note = "An answer gives the network. With `bits_sound` the kernel then runs the fast test, which takes under a second. Networks of this size are published (the table at the source address links them), and nobody is known to have a smaller one. A comparator must name two wires of the network, the lower-numbered first. The maintainer checked a published network of this size in these definitions, and Lean's judge accepted the answer."
 
 [source]

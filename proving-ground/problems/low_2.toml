@@ -5,7 +5,7 @@ statement = "Sorting.low_2.Statement"
 level = "warm-up"
 places = 1
 uses = []
-fidelity = "confirmed"
+fidelity = "unreviewed"
 note = "A network of no comparators leaves the list as it is, and the list 1, 0 is not sorted. The maintainer proved this in Lean on 2026-11-28 and holds the proof back; the README gives the SHA-256 of the proof file."
 
 [source]

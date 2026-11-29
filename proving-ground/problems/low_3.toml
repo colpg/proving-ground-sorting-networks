@@ -5,7 +5,7 @@ statement = "Sorting.low_3.Statement"
 level = "solid"
 places = 2
 uses = []
-fidelity = "confirmed"
+fidelity = "unreviewed"
 note = "It follows from Van Voorhis's bound (`vv`) and the lower bound for 2 values, and this goal has a cut that says so. Small enough to settle directly as well. Prove it, or refute it with a network. `native_decide` is not accepted: it adds an axiom the goal does not permit. The maintainer proved this in Lean on 2026-11-28, directly: the kernel runs every network of that size on every list of zeros and ones, and holds the proof back; the README gives the SHA-256 of the proof file."
 
 [source]
