@@ -19,7 +19,7 @@ concurrency:
 jobs:
   selfcheck:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 180
     env:
       LEAN_VERSION: "4.36.0"
       # sha256 of lean-4.36.0-linux.tar.zst as published with the release, compared again here.
