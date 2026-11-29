@@ -226,9 +226,9 @@ Build with `tools/build.sh`, not with a bare `lake build`, for any file you did 
 ## Where answers go
 
 Accepted answers are committed under `Proofs/` by the Proving Ground app, one file for each
-problem, under the problem's id. **Only the app commits there.** The directory is not in this
-repository until the first answer is accepted. To try an answer of your own, make the directory
-in your own clone and put the file in it.
+problem, under the problem's id. **Only the app commits there**, from the day the goal was
+registered with Proving Ground, 2026-11-29. To try an answer of your own, put the file there in
+your own clone, and make the directory first if it is not there.
 
 ## Every problem
 
