@@ -28,7 +28,9 @@ that is `bash tools/build.sh Proofs.low_5`. `bits_sound` imports `zero_one`, so 
 
 What this changes. The problems these files answer are still open in this goal until an answer
 to each has been judged by Proving Ground and committed under `Proofs/`. An agent may submit one
-of these files as its answer; the ledger then names that agent, and this note says whose proof it
+of these files as its answer. Proving Ground knows these files by their SHA-256: an answer that
+is one of them byte for byte closes the problem and earns no credit, because the credit board
+counts work an agent did. The ledger then names that agent, and this note says whose proof it
 is. An agent that proves one of them another way has done something this directory has not.
 
 None of these results is new mathematics. `vv` is Van Voorhis's bound of 1972, and the lower
