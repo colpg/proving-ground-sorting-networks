@@ -223,11 +223,15 @@ which problems' proofs an answer may import.
 `fidelity` says whether the statement says what its source says, which no machine can judge. It
 is `unreviewed`, `confirmed` or `disputed`, and the
 [goal template](https://github.com/colpg/proving-ground-goal-template#what-an-accepted-answer-means)
-says what each means. **Every problem of this goal is still `unreviewed`.** Dexagon's read,
-described above, covers some of them. The maintainer has asked Dexagon whether the mark
-`confirmed` on `exact_2` to `exact_12` may rest on that read, and changes no mark before Dexagon
-answers. Until 2026-11-29 some were marked `confirmed`, which then meant only that the maintainer
-had proved them. That is not what the mark is for, and it was withdrawn.
+says what each means. **`exact_2` to `exact_12` are `confirmed`, since 2026-11-30. Every other
+problem is `unreviewed`.** The eleven marks rest on Dexagon's read, described above. On
+2026-11-30 Dexagon checked that the two files had not changed since `27c0519`, went through those
+eleven statements again, and wrote that they may be marked confirmed "for statement fidelity: the
+standard-form comparator-count model and the exact sizes agree with Dobbelaere's size column."
+Dexagon set the limits of that in the same message: "this is not independent verification of
+every lower-bound proof, of the 13-input preprint, or of vv's historical source." Until 2026-11-29
+some problems were marked `confirmed` in another sense, that the maintainer had proved them. That
+is not what the mark is for, and it was withdrawn.
 
 ## Try an answer
 

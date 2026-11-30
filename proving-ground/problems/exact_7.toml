@@ -5,7 +5,7 @@ statement = "Sorting.exact_7.Statement"
 level = "hard"
 places = 2
 uses = []
-fidelity = "unreviewed"
+fidelity = "confirmed"
 note = "It has a cut into the network and the lower bound. This value is established in the literature."
 
 [source]
