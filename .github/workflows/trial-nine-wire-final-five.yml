@@ -76,6 +76,14 @@ jobs:
         run: |
           set -euo pipefail
           start=$(date +%s)
+          # Every ten seconds: the memory in use on the machine and the largest process. The first run of this trial
+          # ended when the machine was shut down under the fifth checker, and its log could not say why.
+          ( while true; do
+              printf '%6d s  MEMORY used %s MB of %s MB; largest process: %s\n' "$(( $(date +%s) - start ))" \
+                "$(free -m | awk 'NR==2 {print $3}')" "$(free -m | awk 'NR==2 {print $2}')" \
+                "$(ps -eo rss,comm --sort=-rss | awk 'NR==2 {printf "%s with %d MB", $2, $1/1024}')"
+              sleep 10
+            done ) &
           /usr/bin/time -v python3 -u pilots/nine-wire-final-five/five-run.py \
             --goal "$GITHUB_WORKSPACE" --archive "$RUNNER_TEMP/lean_s45.tar.gz" \
             --trial "$GITHUB_WORKSPACE/pilots/nine-wire-trial" --seven-kernel "$GITHUB_WORKSPACE/pilots/harder-seven/kernel" 2>&1 \
