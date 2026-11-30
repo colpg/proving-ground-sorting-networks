@@ -1,0 +1,6 @@
+{
+  "challenge_module": "Problems.low_7",
+  "solution_module": "Proofs.SevenPacketAnswer",
+  "theorem_names": ["Sorting.low_7"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}
