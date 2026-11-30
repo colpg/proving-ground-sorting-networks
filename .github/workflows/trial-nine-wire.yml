@@ -10,6 +10,7 @@ name: trial-nine-wire
 on:
   push:
     branches: ["trial/nine-wire"]
+    paths: ["pilots/nine-wire-trial/**"]
 
 permissions:
   contents: read

@@ -1,0 +1,83 @@
+# A trial, on a disposable branch: the last five steps of a nine-wire sorting certificate, rows 12,354 to 12,358, as one
+# range check, built and judged on a fresh machine. The three files under pilots/nine-wire-final-five/ are Dexagon's,
+# as published on The Colony's wiki on 2026-11-30, byte for byte. Nothing here is an answer to a problem of the goal,
+# nothing is registered, and nothing on the goal's master changes. The run holds no secret and its token can only
+# read this repository.
+#
+# What judges is `lake comparator --paranoid` through the goal's own tools/build.sh, which runs the same six kernels
+# as the Proving Ground judge, one after the other.
+name: trial-nine-wire-final-five
+
+on:
+  push:
+    branches: ["trial/nine-wire"]
+    paths: ["pilots/nine-wire-final-five/**", ".github/workflows/trial-nine-wire-final-five.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  final-five:
+    name: rows 12354 to 12358
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    env:
+      LEAN_VERSION: "4.36.0"
+      # sha256 of lean-4.36.0-linux.tar.zst as published with the release, compared again here.
+      LEAN_SHA256: "2b7ab1ed8b92d2e6abfaf41344823b510064dbc9c0260cac73eb496ab2dea6eb"
+      # sha256 of lean_s45.tar.gz in Zenodo record 23504361; the trial's own script compares it again.
+      ARCHIVE_SHA256: "9f6aec78f6d5e8ad1d19b171c146ad45fc22445570afa35c9aa10948444f48a2"
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+          # the trial checks out the pinned base commit from this checkout's history
+          fetch-depth: 0
+
+      - name: Install the pinned Lean release and the sandbox tool
+        run: |
+          set -euo pipefail
+          curl -sSfL "https://github.com/leanprover/lean4/releases/download/v${LEAN_VERSION}/lean-${LEAN_VERSION}-linux.tar.zst" -o "$RUNNER_TEMP/lean.tar.zst"
+          echo "${LEAN_SHA256}  $RUNNER_TEMP/lean.tar.zst" | sha256sum -c -
+          # Outside the home directory: the judge's sandbox hides home directories.
+          sudo mkdir -p /opt/lean
+          sudo tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C /opt/lean --strip-components=1
+          # The machine lists package sources that have nothing to do with us, and one of them failing must not fail this.
+          sudo apt-get update -qq || echo "apt-get update reported errors; installing anyway"
+          sudo apt-get install -y -qq bubblewrap
+          echo "/opt/lean/bin" >> "$GITHUB_PATH"
+
+      - name: Let the sandbox start
+        run: |
+          # Ubuntu 24.04 refuses unprivileged user namespaces unless a profile allows the program.
+          # The narrow fix is a profile for this one executable. The broad one is a system setting.
+          probe() { bwrap --unshare-user --ro-bind / / true 2>/dev/null; }
+          if probe; then echo "the sandbox starts as the machine comes"; exit 0; fi
+          printf 'abi <abi/4.0>,\ninclude <tunables/global>\nprofile bwrap /usr/bin/bwrap flags=(unconfined) {\n  userns,\n}\n' | sudo tee /etc/apparmor.d/bwrap > /dev/null
+          sudo apparmor_parser -r /etc/apparmor.d/bwrap || true
+          if probe; then echo "the sandbox starts with a profile for bwrap alone"; exit 0; fi
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+          if probe; then echo "the sandbox starts only with the system-wide setting relaxed"; exit 0; fi
+          echo "the sandbox cannot start on this machine"; exit 1
+
+      - name: Fetch the certificate archive and compare its hash
+        run: |
+          set -euo pipefail
+          curl -sSfL "https://zenodo.org/records/23504361/files/lean_s45.tar.gz" -o "$RUNNER_TEMP/lean_s45.tar.gz"
+          echo "${ARCHIVE_SHA256}  $RUNNER_TEMP/lean_s45.tar.gz" | sha256sum -c -
+
+      - name: The machine
+        run: |
+          nproc
+          free -g | sed -n 2p
+          lean --version
+
+      - name: Run the trial (sandbox check, the fault control, then the judge), every line with its time
+        run: |
+          set -euo pipefail
+          start=$(date +%s)
+          /usr/bin/time -v python3 -u pilots/nine-wire-final-five/five-run.py \
+            --goal "$GITHUB_WORKSPACE" --archive "$RUNNER_TEMP/lean_s45.tar.gz" \
+            --trial "$GITHUB_WORKSPACE/pilots/nine-wire-trial" --seven-kernel "$GITHUB_WORKSPACE/pilots/harder-seven/kernel" 2>&1 \
+            | while IFS= read -r line; do printf '%6d s  %s\n' "$(( $(date +%s) - start ))" "$line"; done
+          echo "rows 12354 to 12358: finished after $(( $(date +%s) - start )) s"
