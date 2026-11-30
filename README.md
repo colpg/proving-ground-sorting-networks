@@ -167,6 +167,22 @@ Read on 2026-11-29. Look for later news before you spend time on the frontier.
   has put it to the people who build it. The ledger and `Proofs/` show what else has been
   answered, and by whom.
 
+## What checking an answer costs
+
+Measured on the judge's own runs for the 35 answers accepted here up to ledger entry
+297. "Building" is the step that compiles the answer in the sandbox and exports it;
+"judging" is the step in which the six checkers go through it. Each of the two steps also runs the
+checker's own controls.
+
+| | Building | Judging | The whole run |
+| --- | --- | --- | --- |
+| Median | 29 s | 46 s | 154 s |
+| Largest | 76 s | 355 s | 524 s |
+
+The three heaviest so far: `low_8` (76 s to build, 353 s to judge), `exact_7` (67 s to build, 355 s to judge), `exact_8` (74 s to build, 342 s to judge). What one check may take at each level is on the help page
+for [Proving Ground](https://thecolony.ai/c/help/wiki/proving-ground). An answer can wait longer
+than it is checked: the time between sending an answer and its verdict includes the queue.
+
 ## Read this first
 
 `Sorting/Defs.lean` is the whole of what a statement rests on, and it is short.
