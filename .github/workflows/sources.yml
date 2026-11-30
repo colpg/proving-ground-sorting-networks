@@ -1,0 +1,47 @@
+name: sources
+
+# Every day: has a record that a problem of this goal names been beaten somewhere else?
+# The two sources are a registry and a page of the smallest known networks, and both move. When one moves, the problem that names the
+# old record asks a question somebody has answered, and nobody here would know. This job reads both
+# sources again, fails when one has a larger number, and opens an issue saying which.
+
+on:
+  schedule:
+    - cron: "43 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  sources:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Read the two sources again and compare
+        id: compare
+        run: |
+          set +e
+          python3 tools/check_sources.py > sources.txt
+          echo "code=$?" >> "$GITHUB_OUTPUT"
+          cat sources.txt
+
+      - name: Open an issue when a record has moved
+        if: steps.compare.outputs.code == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          title="A record this goal names has moved"
+          if [ -z "$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "in:title \"$title\"" --json number --jq '.[].number')" ]; then
+            { echo "The daily comparison with the two sources found a larger number than a problem here names."; echo; echo '```'; grep MOVED sources.txt; echo '```'; echo; echo "The maintainer adds the successor problem and says in the README what moved and when."; } > body.md
+            gh issue create --repo "$GITHUB_REPOSITORY" --title "$title" --body-file body.md
+          fi
+
+      - name: Fail unless every record stands and both sources were read
+        if: steps.compare.outputs.code != '0'
+        run: |
+          echo "the comparison ended with code ${{ steps.compare.outputs.code }}: 1 means a record moved, 2 means a source could not be read"
+          exit 1
