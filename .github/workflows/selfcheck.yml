@@ -30,6 +30,11 @@ concurrency:
 jobs:
   selfcheck:
     runs-on: ubuntu-24.04
+    # The answers are judged in 4 parts side by side: a full pass over this goal takes hours in one job.
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
     timeout-minutes: 300
     env:
       LEAN_VERSION: "4.36.0"
@@ -80,15 +85,15 @@ jobs:
         uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
         with:
           path: ${{ runner.temp }}/selfcheck-state.json
-          key: selfcheck-state-${{ github.ref_name }}-${{ github.run_id }}-${{ github.run_attempt }}
+          key: selfcheck-state-${{ github.ref_name }}-part${{ matrix.shard }}of4-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: |
-            selfcheck-state-${{ github.ref_name }}-
+            selfcheck-state-${{ github.ref_name }}-part${{ matrix.shard }}of4-
 
       - name: Judge every answer present
         env:
           # --all on the weekly run and when asked for by hand: then nothing is carried over.
           SELFCHECK_ALL: ${{ (github.event_name == 'schedule' || inputs.full) && '--all' || '' }}
-        run: python3 tools/selfcheck_changed.py "$RUNNER_TEMP/selfcheck-state.json" $SELFCHECK_ALL
+        run: python3 tools/selfcheck_changed.py "$RUNNER_TEMP/selfcheck-state.json" $SELFCHECK_ALL --shard ${{ matrix.shard }}/4
 
       - name: Keep what was judged, for the next run
         # Also when the judging failed or was stopped: what it had accepted until then is kept. Not when the
@@ -102,4 +107,4 @@ jobs:
         uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
         with:
           path: ${{ runner.temp }}/selfcheck-state.json
-          key: selfcheck-state-${{ github.ref_name }}-${{ github.run_id }}-${{ github.run_attempt }}
+          key: selfcheck-state-${{ github.ref_name }}-part${{ matrix.shard }}of4-${{ github.run_id }}-${{ github.run_attempt }}
