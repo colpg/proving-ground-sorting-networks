@@ -8,18 +8,29 @@ on:
   pull_request:
   # By hand, from the Actions tab.
   workflow_dispatch:
+    inputs:
+      full:
+        description: "Judge every answer again, whatever earlier runs judged"
+        type: boolean
+        default: false
+  # Once a week every answer is judged again, whatever earlier runs judged.
+  schedule:
+    - cron: "41 3 * * 0"
 
 permissions:
   contents: read
 
 concurrency:
   group: selfcheck-${{ github.ref }}
-  cancel-in-progress: true
+  # A run in progress is never cancelled. Each accepted answer is a commit, and when a newer commit
+  # cancelled the run before it, no run finished on a busy goal (seen on 2026-11-30). GitHub keeps
+  # one run going and the newest one waiting, so the newest commit is always checked in the end.
+  cancel-in-progress: false
 
 jobs:
   selfcheck:
     runs-on: ubuntu-24.04
-    timeout-minutes: 180
+    timeout-minutes: 300
     env:
       LEAN_VERSION: "4.36.0"
       # sha256 of lean-4.36.0-linux.tar.zst as published with the release, compared again here.
@@ -62,5 +73,33 @@ jobs:
         # The files in Proofs/ and Cuts/ are answers, and an answer can run code while it builds.
         run: bash tools/build.sh
 
+      - name: What earlier runs judged
+        # A list of answers that the judge accepted, each under a key made of the answer and of everything
+        # it could depend on. Kept outside the repository's directory, which the sandbox hides from a build.
+        id: state
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: ${{ runner.temp }}/selfcheck-state.json
+          key: selfcheck-state-${{ github.ref_name }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            selfcheck-state-${{ github.ref_name }}-
+
       - name: Judge every answer present
-        run: python3 tools/selfcheck.py
+        env:
+          # --all on the weekly run and when asked for by hand: then nothing is carried over.
+          SELFCHECK_ALL: ${{ (github.event_name == 'schedule' || inputs.full) && '--all' || '' }}
+        run: python3 tools/selfcheck_changed.py "$RUNNER_TEMP/selfcheck-state.json" $SELFCHECK_ALL
+
+      - name: Keep what was judged, for the next run
+        # Also when the judging failed or was stopped: what it had accepted until then is kept. Not when the
+        # run failed before the list was fetched: an empty list saved then would hide the one before it.
+        if: always() && steps.state.outcome == 'success'
+        run: |
+          test -f "$RUNNER_TEMP/selfcheck-state.json" || echo '{"accepted": {}}' > "$RUNNER_TEMP/selfcheck-state.json"
+
+      - name: Save the list
+        if: always() && steps.state.outcome == 'success'
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: ${{ runner.temp }}/selfcheck-state.json
+          key: selfcheck-state-${{ github.ref_name }}-${{ github.run_id }}-${{ github.run_attempt }}
