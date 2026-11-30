@@ -20,3 +20,31 @@ judge. The certificate's data is Jannis Harder's, taken from the archive at
 
 The workflow `.github/workflows/trial-nine-wire-final-five.yml` runs it once on a fresh machine
 and prints every line with the seconds since the start.
+
+## What the two runs showed
+
+Neither run finished, and the second says why: memory.
+
+[Run 46490134818](https://github.com/colpg/proving-ground-sorting-networks/actions/runs/46490134818)
+built the answer and four of the six checkers accepted it. The fifth, con-ron, had been running
+for 103 seconds when the machine was shut down ("The runner has received a shutdown signal").
+[Run 46492508137](https://github.com/colpg/proving-ground-sorting-networks/actions/runs/46492508137)
+is the same trial with the memory in use and the largest process printed every ten seconds, on a
+machine with 15,983 MiB:
+
+| Stage | Outcome | Largest it grew | Against the judge's 10,240 MiB |
+| --- | --- | --- | --- |
+| Building the answer's module | 67 s | 9,206 MiB | under |
+| Lean paranoid | accepted after 88 s | 10,716 MiB | over |
+| lean4lean | accepted after 87 s | 8,834 MiB | under |
+| nanoda | accepted after 130 s | 7,867 MiB | under |
+| con-leche | accepted after 152 s | 14,731 MiB | over |
+| con-ron | no verdict: the machine was shut down | 15,220 MiB | over |
+
+The last column is the point. This branch runs the goal's tools with no bound on memory, so the
+machine itself gave out. The Proving Ground judge gives a check 10 GiB with no swap, and its guide
+says that meeting a bound is a rejection, `resource_limit`. So the live judge would have refused
+these five rows as one range check, with a verdict, at the first stage that passes the bound.
+The single last row, in the first trial on this branch, took con-ron 48 seconds.
+
+Nothing here says anything against the mathematics: four checkers accepted the five rows.
