@@ -23,6 +23,9 @@ jobs:
 
       - name: Read the two sources again and compare
         id: compare
+        env:
+          # to read the list of the registry's files through GitHub's API; it can read public repositories only
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
           set +e
           python3 tools/check_sources.py > sources.txt
