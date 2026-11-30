@@ -3,8 +3,8 @@
 # wiki on 2026-11-30, byte for byte. Nothing here is an answer to a problem of the goal, nothing is registered, and
 # nothing on the goal's master changes. The run holds no secret and its token can only read this repository.
 #
-# What is judged is `lake comparator --paranoid` through the goal's own tools/build.sh: Lean's own kernel, one
-# checker. It is NOT the six checkers of the Proving Ground judge.
+# What judges is `lake comparator --paranoid` through the goal's own tools/build.sh, which runs the same six kernels
+# as the Proving Ground judge, one after the other.
 name: trial-nine-wire
 
 on:

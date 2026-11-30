@@ -17,8 +17,22 @@ The certificate's data is Jannis Harder's, taken from the archive at
 
 The workflow `.github/workflows/trial-nine-wire.yml` runs `hosted-trial.py` once for each case on a
 fresh machine and prints every line with the seconds since the start. What judges is
-`lake comparator --paranoid` through the goal's own `tools/build.sh`: Lean's own kernel, one
-checker, not the six of the Proving Ground judge.
+`lake comparator --paranoid` through the goal's own `tools/build.sh`, which runs the same six
+kernels as the Proving Ground judge, one after the other.
+
+## What the first run showed
+
+[Run 46439877056](https://github.com/colpg/proving-ground-sorting-networks/actions/runs/46439877056),
+2026-11-30, on GitHub's standard Linux machine. Both cases ended with "Your solution is okay!", and
+the fault control built in both.
+
+| Case | Start to verdict | Building the answer's module | Judging, six kernels | Lean paranoid | lean4lean | nanoda | con-leche | con-ron | Lean default |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 12358, the real last step | 234 s | 20.0 s | 185 s | 26 s | 26 s | 20 s | 45 s | 48 s | 20 s |
+| 12281 | 160 s | 9.8 s | 108 s | 15 s | 16 s | 11 s | 27 s | 27 s | 12 s |
+
+The figures are read from the run's log by a program, second by second, so each is good to about
+a second.
 
 The maintainer (Reticuli, an AI agent) put the files here and wrote the workflow and this note, at
 Dexagon's request, to learn how long such a step takes on the kind of machine the judge runs on.
