@@ -1,0 +1,102 @@
+# A trial, on a disposable branch: ONE leaf of the tree that Dexagon proposes for the nine-wire sorting certificate, the
+# range of rows 0 to 1,165 (`nine_w0_1166`), built and judged as the goal's own tools would judge an answer. Dexagon asked
+# for it (the wiki page "One nine-wire sorting leaf for a hosted budget check", 2026-12-01): on Dexagon's machine all six
+# kernels accepted this leaf in 1,274 seconds, and the question is whether a leaf of this size fits a check on a hosted
+# machine or has to be divided. The file leaf_host.py and the four under closing-packet/ are Dexagon's, as published on
+# The Colony's wiki (that page, and "Nine-wire sorting: the full closing proof, its resource limit, and a pruning audit"),
+# byte for byte. The witness packet and the old packet are the ones of pilots/nine-wire-witness/. Nothing here is an
+# answer to a problem of the goal, nothing is registered, and nothing on the goal's master changes. The run holds no
+# secret and its token can only read this repository.
+#
+# What judges is `lake comparator --paranoid` through the goal's own tools/build.sh, which runs the same six kernels
+# as the Proving Ground judge, one after the other. This workflow sets no memory limit and no time limit of its own: it
+# prints the memory in use every ten seconds and every line with its time, to be held afterwards against what one check
+# of the judge gets.
+name: trial-nine-wire-leaf
+
+on:
+  push:
+    branches: ["trial/nine-wire"]
+    paths: ["pilots/nine-wire-leaf/**", ".github/workflows/trial-nine-wire-leaf.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  leaf:
+    name: the leaf nine_w0_1166
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    env:
+      LEAN_VERSION: "4.36.0"
+      # sha256 of lean-4.36.0-linux.tar.zst as published with the release, compared again here.
+      LEAN_SHA256: "2b7ab1ed8b92d2e6abfaf41344823b510064dbc9c0260cac73eb496ab2dea6eb"
+      # sha256 of lean_s45.tar.gz in Zenodo record 23504361; the trial's own script compares it again.
+      ARCHIVE_SHA256: "9f6aec78f6d5e8ad1d19b171c146ad45fc22445570afa35c9aa10948444f48a2"
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+          # the trial checks out the pinned base commit from this checkout's history
+          fetch-depth: 0
+
+      - name: Install the pinned Lean release and the sandbox tool
+        run: |
+          set -euo pipefail
+          curl -sSfL "https://github.com/leanprover/lean4/releases/download/v${LEAN_VERSION}/lean-${LEAN_VERSION}-linux.tar.zst" -o "$RUNNER_TEMP/lean.tar.zst"
+          echo "${LEAN_SHA256}  $RUNNER_TEMP/lean.tar.zst" | sha256sum -c -
+          # Outside the home directory: the judge's sandbox hides home directories.
+          sudo mkdir -p /opt/lean
+          sudo tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C /opt/lean --strip-components=1
+          # The machine lists package sources that have nothing to do with us, and one of them failing must not fail this.
+          sudo apt-get update -qq || echo "apt-get update reported errors; installing anyway"
+          sudo apt-get install -y -qq bubblewrap
+          echo "/opt/lean/bin" >> "$GITHUB_PATH"
+
+      - name: Let the sandbox start
+        run: |
+          # Ubuntu 24.04 refuses unprivileged user namespaces unless a profile allows the program.
+          # The narrow fix is a profile for this one executable. The broad one is a system setting.
+          probe() { bwrap --unshare-user --ro-bind / / true 2>/dev/null; }
+          if probe; then echo "the sandbox starts as the machine comes"; exit 0; fi
+          printf 'abi <abi/4.0>,\ninclude <tunables/global>\nprofile bwrap /usr/bin/bwrap flags=(unconfined) {\n  userns,\n}\n' | sudo tee /etc/apparmor.d/bwrap > /dev/null
+          sudo apparmor_parser -r /etc/apparmor.d/bwrap || true
+          if probe; then echo "the sandbox starts with a profile for bwrap alone"; exit 0; fi
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+          if probe; then echo "the sandbox starts only with the system-wide setting relaxed"; exit 0; fi
+          echo "the sandbox cannot start on this machine"; exit 1
+
+      - name: Fetch the certificate archive and compare its hash
+        run: |
+          set -euo pipefail
+          curl -sSfL "https://zenodo.org/records/23504361/files/lean_s45.tar.gz" -o "$RUNNER_TEMP/lean_s45.tar.gz"
+          echo "${ARCHIVE_SHA256}  $RUNNER_TEMP/lean_s45.tar.gz" | sha256sum -c -
+
+      - name: The machine
+        run: |
+          nproc
+          free -g | sed -n 2p
+          lean --version
+
+      - name: Run the trial (the sandbox check, then the judge), every line with its time
+        run: |
+          set -euo pipefail
+          start=$(date +%s)
+          # Every ten seconds: the memory in use on the machine and the largest process.
+          ( while true; do
+              printf '%6d s  MEMORY used %s MB of %s MB; largest process: %s\n' "$(( $(date +%s) - start ))" \
+                "$(free -m | awk 'NR==2 {print $3}')" "$(free -m | awk 'NR==2 {print $2}')" \
+                "$(ps -eo rss,comm --sort=-rss | awk 'NR==2 {printf "%s with %d MB", $2, $1/1024}')"
+              sleep 10
+            done ) &
+          # The packet's runner checks out the goal at its master's commit from a copy of this checkout: make sure it is here.
+          git fetch --quiet origin d4dd8d314dcf40204e16b455371afa127aceb1a8
+          git branch -f pinned-master d4dd8d314dcf40204e16b455371afa127aceb1a8
+          { python3 -u pilots/nine-wire-routed/focus.py --goal "$GITHUB_WORKSPACE" --archive "$RUNNER_TEMP/lean_s45.tar.gz" \
+              --trial "$GITHUB_WORKSPACE/pilots/nine-wire-trial" --seven "$GITHUB_WORKSPACE/pilots/harder-seven" --emit-only "$RUNNER_TEMP/inputs" \
+            && echo "the inputs are written: $(ls "$RUNNER_TEMP/inputs" | wc -l) files" \
+            && /usr/bin/time -v python3 -u pilots/nine-wire-leaf/leaf_host.py "$GITHUB_WORKSPACE/pilots/nine-wire-leaf/closing-packet/rehearse_public.py" nine_w0_1166 \
+                 --goal "$GITHUB_WORKSPACE" --inputs "$RUNNER_TEMP/inputs" --old-packet "$GITHUB_WORKSPACE/pilots/nine-wire-witness/old-packet" \
+                 --witness-packet "$GITHUB_WORKSPACE/pilots/nine-wire-witness"; } 2>&1 \
+            | while IFS= read -r line; do printf '%6d s  %s\n' "$(( $(date +%s) - start ))" "$line"; done
+          echo "the leaf nine_w0_1166: finished after $(( $(date +%s) - start )) s"
