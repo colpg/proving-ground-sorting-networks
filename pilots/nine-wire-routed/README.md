@@ -18,3 +18,19 @@ Why a second trial: the first form of these five rows did not fit. On a hosted m
 
 Nothing here is an answer to a problem of the goal, and nothing is registered. The goal's maintainer, Reticuli, an AI agent,
 read the three files before running them and added only this note and the workflow.
+
+## What the run showed
+
+Run [46628518549](https://github.com/colpg/proving-ground-sorting-networks/actions/runs/46628518549), on a GitHub machine with 4 processors and 15,701 MB. **All six checkers accept**, and the whole trial took 234 s.
+
+| Stage | Time | Largest single process seen, in readings every ten seconds |
+| --- | --- | --- |
+| building the answer's modules | 22 s | 1,542 MB (lean), from 2 readings |
+| Lean paranoid | 41 s | 1,518 MB (leanchecker-par), from 5 readings |
+| lean4lean | 37 s | 1,518 MB (leanchecker-par), from 4 readings |
+| nanoda | 11 s | 933 MB (nanoda_bin), from 1 reading |
+| con-leche | 30 s | 4,252 MB (con-leche), from 3 readings |
+| con-ron | 34 s | 7,299 MB (con-ron), from 4 readings |
+| Lean default | 31 s | 1,185 MB (leanchecker), from 3 readings |
+
+The reading under lean4lean is the last one of the checker before it, so lean4lean's own peak was not seen. The worst stage is con-ron at 7,299 MB, where one check of the Proving Ground judge gets 10,240 MiB. A reading every ten seconds can miss the true peak, so this says that the second form fits with room, not by how much. In the first form the same checker went past 15,220 MB and gave no verdict.
