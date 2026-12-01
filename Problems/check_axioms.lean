@@ -37,6 +37,8 @@ elab "#statements_rest_only_on_permitted_axioms " ids:ident* : command => do
   Sorting.exact_7.Statement
   Sorting.exact_8.Statement
   Sorting.exact_9.Statement
+  Sorting.low9_trace_exists.Statement
+  Sorting.low9_trace_sound.Statement
   Sorting.low_10.Statement
   Sorting.low_11.Statement
   Sorting.low_12.Statement

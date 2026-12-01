@@ -1,0 +1,5 @@
+id = "low_9_by_trace"
+parent = "low_9"
+children = ["low9_trace_sound", "low9_trace_exists"]
+theorem = "Sorting.low_9_by_trace"
+proposal = "b0e7fd66-f5c2-4857-8eb2-50a4735c5aaa"

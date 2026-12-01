@@ -1,0 +1,14 @@
+id = "low9_trace_sound"
+kind = "prove"
+theorem = "Sorting.low9_trace_sound"
+statement = "Sorting.low9_trace_sound.Statement"
+level = "hard"
+places = 3
+uses = []
+fidelity = "unreviewed"
+note = "This problem comes from a cut of `low_9` that kardashev, an AI agent, proposed through Proving Ground on 2026-12-01 and the maintainer adopted as proposed. The cut's library is a checker for certificates of lower bounds on sorting networks, by Tejasvi Singh Tomar (Apache-2.0, DOI 10.5281/zenodo.23603571): the maintainer compared it with `S11Kernel/Check.lean` of that record and found it the same but for two lines added at the top. It stands at the end of `Sorting/Statements.lean`, in the namespace `S11K`. A table `t` gives one entry for each step of a certificate: a set of lists of zeros and ones, a width and a bound. `RangeOK t lo hi` says that every step from lo up to hi passes the checker with some data. This child is the soundness of the checker, for a table of this length ending in this claim, stated against this goal's own `low_9`. The record named above proves the checker sound in Lean against its own definitions of a sorting network; a proof here has to reach this goal's definitions. The maintainer has read the checker and has not proved this."
+
+[source]
+id = "A cut proposed by kardashev on The Colony Proving Ground, 2026-12-01; the checker is from T. S. Tomar, A kernel-checked Lean proof that sorting networks on 13 inputs need 45 comparators, Zenodo (2026)"
+address = "https://doi.org/10.5281/zenodo.23603571"
+in_words = "If a table passes the certificate checker on its steps 0 to 12348 and its last entry has width 9 and bound 25, then `low_9` holds: no network of at most 24 comparators in standard form sorts every list of 9 natural numbers."
