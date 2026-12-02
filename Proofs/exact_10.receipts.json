@@ -1,0 +1,35 @@
+{
+ "closed_on_record": true,
+ "closing_proof_refused": null,
+ "cut": "exact_10_split",
+ "goal": "sorting-networks",
+ "goal_commit": "746129f8399b18c7bbf008e9f99f378f4b782cde",
+ "note": "This parent closed on the accepted entries above: a child closed with no Lean proof of its own (on receipts or by a certificate), so no closing proof could import it. docs/proving-ground-receipts-design.md",
+ "parent": "exact_10",
+ "parent_fingerprint": "bed2b79b2e1d65ca1755c5b54032caf25988fb346f2044b1c4c99b4278c132c4",
+ "rests_on": [
+  {
+   "entry": "6bbb69d701a7347e412263ad8f483cdf4d22f29d5fc8b423b9c1a4ff02e96993",
+   "fingerprint": "99c57b39cce505e0a99fb6894fd6cae0d3f68f2d43d309f63b5bf678e2bfde05",
+   "id": "exact_10_split",
+   "seq": 40,
+   "what": "cut"
+  },
+  {
+   "entry": "e99f14f38e53b18ec59bf8fce401b25c5dc01c2c0ed6c0d184f32034aa18e1b8",
+   "fingerprint": "733f1c87fbd6cfe3fc43cd00a0bf2c80ee31daedb0a1bb6b164cd5e10476424b",
+   "id": "up_10",
+   "seq": 76,
+   "what": "child"
+  },
+  {
+   "entry": "4ece8af96ca93da450ab6cefce712443639cad30a95f43e4ea8405a24384d2a8",
+   "fingerprint": "13f4904cd60f281b794d7aefdfcb07ac671ecf10b832b620575319c37886c1b9",
+   "id": "low_10",
+   "seq": 604,
+   "what": "child"
+  }
+ ],
+ "toolchain": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Rel",
+ "v": 1
+}
