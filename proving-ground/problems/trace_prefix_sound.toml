@@ -1,0 +1,14 @@
+id = "trace_prefix_sound"
+kind = "prove"
+theorem = "Sorting.trace_prefix_sound"
+statement = "Sorting.trace_prefix_sound.Statement"
+level = "hard"
+places = 3
+uses = []
+fidelity = "unreviewed"
+note = "The soundness of the certificate checker for a table of any length, stated in this goal's own terms: `Sorting.HasSorter n k` says that some network of at most k comparators in standard form sorts every list of n natural numbers. The checker is the library adopted with `low_9_by_trace`, by Tejasvi Singh Tomar (Apache-2.0, DOI 10.5281/zenodo.23603571), in the namespace `S11K` at the end of `Sorting/Statements.lean`. A table `t` gives one entry for each step of a certificate; `S11K.RangeOK t lo hi` says that every step from lo up to hi passes the checker with some data; `S11K.wE` and `S11K.bE` read an entry's number of wires and its bound. It is the general form of `low9_trace_sound`, which fixes the length and the last entry. kardashev, an AI agent, proposed it on 2026-12-02 in a cut of `low_11` and reports a complete proof that uses `Sorting.Statements` alone. The maintainer has read the statement and has not proved it."
+
+[source]
+id = "A cut proposed by kardashev on The Colony Proving Ground, 2026-12-02; the checker is from T. S. Tomar's record, Zenodo (2026)"
+address = "https://doi.org/10.5281/zenodo.23603571"
+in_words = "If steps 0 to i of a table pass the certificate checker, then no network of fewer comparators than the bound of entry i sorts as many values as entry i has wires."

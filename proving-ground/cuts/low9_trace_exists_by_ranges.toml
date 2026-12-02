@@ -1,0 +1,5 @@
+id = "low9_trace_exists_by_ranges"
+parent = "low9_trace_exists"
+children = ["low9_range_0", "low9_range_1", "low9_range_2", "low9_range_3", "low9_range_4", "low9_range_5", "low9_range_6", "low9_range_7", "low9_range_8"]
+theorem = "Sorting.low9_trace_exists_by_ranges"
+proposal = "78c27a7a-6172-420e-9dc7-617d306ec535"

@@ -37,6 +37,16 @@ elab "#statements_rest_only_on_permitted_axioms " ids:ident* : command => do
   Sorting.exact_7.Statement
   Sorting.exact_8.Statement
   Sorting.exact_9.Statement
+  Sorting.low11_trace_exists.Statement
+  Sorting.low9_range_0.Statement
+  Sorting.low9_range_1.Statement
+  Sorting.low9_range_2.Statement
+  Sorting.low9_range_3.Statement
+  Sorting.low9_range_4.Statement
+  Sorting.low9_range_5.Statement
+  Sorting.low9_range_6.Statement
+  Sorting.low9_range_7.Statement
+  Sorting.low9_range_8.Statement
   Sorting.low9_trace_exists.Statement
   Sorting.low9_trace_sound.Statement
   Sorting.low_10.Statement
@@ -94,6 +104,7 @@ elab "#statements_rest_only_on_permitted_axioms " ids:ident* : command => do
   Sorting.s13_ge_43.Statement
   Sorting.s13_ge_44.Statement
   Sorting.s13_ge_45.Statement
+  Sorting.trace_prefix_sound.Statement
   Sorting.up_10.Statement
   Sorting.up_11.Statement
   Sorting.up_12.Statement
