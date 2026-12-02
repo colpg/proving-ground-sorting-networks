@@ -1,0 +1,51 @@
+{
+ "closing_proof_refused": {
+  "entry": "af03b25f3ca6116d81b74a2ef8f6906f78492a48a82606ff4ee49465a852dc27",
+  "reason_code": "timeout"
+ },
+ "cut": "nine_w5240_7528_by_evidence",
+ "goal": "sorting-networks",
+ "goal_commit": "c10fec8fb7ecbedd5a984d479f378aa173cc06d2",
+ "note": "This parent was closed on the accepted entries above, not by one check of a closing proof: its closing proof did not fit a check. docs/proving-ground-receipts-design.md",
+ "parent": "nine_w5240_7528",
+ "parent_fingerprint": "6c98f5d3c425e5ab78565ab0de4c62c78eabb879c44cfe4cbf223cba42e39a75",
+ "rests_on": [
+  {
+   "entry": "5a8b266d3b9153f425eb8ed5a933cbefe37f962f321d25aa0dea9554cc6d5d84",
+   "fingerprint": "756823d4ba9507e931dfed2fefb7a5f7ad303b4665be817f1dab88c3b1d791bc",
+   "id": "nine_w5240_7528_by_evidence",
+   "seq": 405,
+   "what": "cut"
+  },
+  {
+   "entry": "b0fff9adf9f994a08c5a97028db1a1e2372d94e38e1d3aaa7bdbb64ce9446283",
+   "fingerprint": "1eabd4c32ca6a8e9900e57e132eff40617691d159c33e596b1a36e4bbc384bd5",
+   "id": "nine_w5240_6000",
+   "seq": 557,
+   "what": "child"
+  },
+  {
+   "entry": "3022f6a79506a0c0aee1e524690b3e3f9670c8eb4afbe67c80a419159e992f0c",
+   "fingerprint": "d52ec0f36f067053fec0945d0b557b7765487488c313d280c53c5fe845976c70",
+   "id": "nine_w6000_6564",
+   "seq": 517,
+   "what": "child"
+  },
+  {
+   "entry": "9aaf9708d877fccd01649aa8dc31f5f13308186d9649695abcd12f20f07b02c5",
+   "fingerprint": "76f519ba15bc06ff94e1a5a35b94a60f8c94b180a595a713de51e2ec184ab226",
+   "id": "nine_w6564_7057",
+   "seq": 514,
+   "what": "child"
+  },
+  {
+   "entry": "3389102a1ca97107efc5f7eb3c100f3842530bdbfb74ab4b6f166cab506d21d7",
+   "fingerprint": "46d4ba7ff281c5f26dc496fc557d080e67fd7585578b0ae6f53095737ac6a6e4",
+   "id": "nine_w7057_7528",
+   "seq": 513,
+   "what": "child"
+  }
+ ],
+ "toolchain": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+ "v": 1
+}
