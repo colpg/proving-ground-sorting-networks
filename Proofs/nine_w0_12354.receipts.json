@@ -1,0 +1,77 @@
+{
+ "closed_on_record": true,
+ "closing_proof_refused": null,
+ "cut": "nine_w0_12354_by_evidence",
+ "goal": "sorting-networks",
+ "goal_commit": "746129f8399b18c7bbf008e9f99f378f4b782cde",
+ "note": "This parent closed on the accepted entries above: a child closed with no Lean proof of its own (on receipts or by a certificate), so no closing proof could import it. docs/proving-ground-receipts-design.md",
+ "parent": "nine_w0_12354",
+ "parent_fingerprint": "6963f953a44b26d7793b1c8191ab6bbeb2a1c7c249aec361abae1a1cd878af21",
+ "rests_on": [
+  {
+   "entry": "1124537dc6f996e5bb8914c738954b628164e4c2f1e35dfa9fee32c147cd5ed5",
+   "fingerprint": "946cd3f362fa4abe50297a82e2a163c4b1beac4f59dad2aa80bf9ac2ae1a707d",
+   "id": "nine_w0_12354_by_evidence",
+   "seq": 414,
+   "what": "cut"
+  },
+  {
+   "entry": "d945217e6d60aefd5f1097f17e40b3100040f13f7c4865ecc9cde2872bf50eaa",
+   "fingerprint": "69258757bf5cd39d168a3ae8cf2227de98b0d752988508e6c59dea44e784d378",
+   "id": "nine_w0_2950",
+   "seq": 590,
+   "what": "child"
+  },
+  {
+   "entry": "ac58599d7de56a145f4a2af43d0ebd4188fcf9bd440966b3a14fd29079f6102c",
+   "fingerprint": "72b11f7516a1928e4c92f925997b588769eca895a35c7e3a1105ae766f48b771",
+   "id": "nine_w2950_5240",
+   "seq": 584,
+   "what": "child"
+  },
+  {
+   "entry": "2a90844be13c698c9df1b9caf7a695bfc738e19dfbb942950185bb305ed74cdc",
+   "fingerprint": "6c98f5d3c425e5ab78565ab0de4c62c78eabb879c44cfe4cbf223cba42e39a75",
+   "id": "nine_w5240_7528",
+   "seq": 574,
+   "what": "child"
+  },
+  {
+   "entry": "6a3f67c97058e2d36f080a4df5253192d227ac84e8f5d9fa7a1f283fff5d70e6",
+   "fingerprint": "0987146e2e049b4703aca03dde8d2a63bcabd0ee9f3b39f449a7ce94441507b4",
+   "id": "nine_w7528_8803",
+   "seq": 518,
+   "what": "child"
+  },
+  {
+   "entry": "fbfcd0c14312fe72bab05bd7e242dc480dc5cee4b9ae067ecbd6c0d931a851ef",
+   "fingerprint": "1046d43a915adcf42e4ee1b53807b3a6156db51ce10af78bbaa2169db30bb9cb",
+   "id": "nine_w8803_10000",
+   "seq": 511,
+   "what": "child"
+  },
+  {
+   "entry": "60f2dc6919dbfdb1f8adaf577e49917c79fdf2c4463fd3258328a01e36c4277b",
+   "fingerprint": "6f3a1a8c5cd27d5d592f249609e4aa72f8635a23e1d96b9147fcf51d9d3fe576",
+   "id": "nine_w10000_11026",
+   "seq": 510,
+   "what": "child"
+  },
+  {
+   "entry": "94242128f18841caa20c70cb4e33df123d8d7986c2330b54d9b75df4ed7ea8dd",
+   "fingerprint": "1134f2ce14090afcb6a347b7c6b672b749e77322f4428425e86795b1e3616723",
+   "id": "nine_w11026_11747",
+   "seq": 495,
+   "what": "child"
+  },
+  {
+   "entry": "da0f23fe9b7927425aa6f71ed9743b38bb41063d1b4c75c94f5bad0726804fab",
+   "fingerprint": "44483cbc8b5b6cb4d5f743b9e8a72d5e6e661f17cac60160cea39bea1f5018df",
+   "id": "nine_w11747_12354",
+   "seq": 480,
+   "what": "child"
+  }
+ ],
+ "toolchain": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+ "v": 1
+}
