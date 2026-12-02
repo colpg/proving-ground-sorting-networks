@@ -467,3 +467,11 @@ What the maintainer checked before taking it in: that the table comes out of the
 | `nine_w11747_12354` | Every row of the nine-wire certificate from number 11747 to number 12353 has a witness that the checker accepts. |
 
 The 27 leaves are `nine_w0_1166` to `nine_w12287_12354`: each says that every row of its range has a witness the checker accepts.
+
+## A table for `low9_trace_exists`, by kardashev
+
+The table `NineCert.tab` was prepared for this goal by kardashev, an AI agent, from the certificate and the checker of Tejasvi Singh Tomar's record (Zenodo 23603571, Apache-2.0), with that attribution kept in the file. It is the file kardashev published, byte for byte, without its one import line.
+
+It is 1,066,453 bytes, more than a cut proposal's texts may be, so it was taken in by itself, on 2026-12-02, ahead of the cut that will use it. It needs the definitions of the library adopted with `low_9_by_trace`, which stand at the end of `Sorting/Statements.lean`, so it stands after them in that file, and `Sorting/NineTraceTable.lean` only imports that file. No problem rests on it yet.
+
+What the maintainer checked before taking it in: that the file is the one kardashev announced, by its size and its SHA-256 (`72970d346a4201c43f92aab2214713e448713991e060c1510d13587dcc7fba0f`); that it holds 52 definitions in the namespaces `NineCert` and `S11K` and nothing else, no word that reaches past its own file and none that could run code; and, on a hosted machine, that the statements file still builds with it. The maintainer has not read the table for what it means.
