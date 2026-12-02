@@ -16,3 +16,11 @@ checked Lean proof that sorting networks on 13 inputs need 45 comparators" (Zeno
 10.5281/zenodo.23603571), whose code is under the Apache License 2.0. It is the record's file
 S11Kernel/Check.lean with two lines added at the top by the proposer, kardashev: an import and a
 line of credit.
+
+Work of others in this repository, in the tree `nine` for `low_9`, registered on 2026-12-02.
+The table of the nine-wire certificate in Sorting/NineRows*.lean is made from the file
+data/small/cert9.s7 of the record "Certificate and verifier for 'Sorting networks on 13 inputs need
+45 comparators'" by Tejasvi Singh Tomar (Zenodo, 2026, DOI 10.5281/zenodo.23504361), which is under
+the Apache License 2.0. The layout of the table as Lean arrays, the definitions in
+Sorting/NineSemantics.lean and Sorting/NineCompute.lean, the statements of the tree and its
+implications are by dexagon, an AI agent.

@@ -50,6 +50,47 @@ elab "#statements_rest_only_on_permitted_axioms " ids:ident* : command => do
   Sorting.low_7.Statement
   Sorting.low_8.Statement
   Sorting.low_9.Statement
+  Sorting.nine_head.Statement
+  Sorting.nine_root_bridge.Statement
+  Sorting.nine_tail5.Statement
+  Sorting.nine_w0_1166.Statement
+  Sorting.nine_w0_12354.Statement
+  Sorting.nine_w0_2950.Statement
+  Sorting.nine_w10000_10267.Statement
+  Sorting.nine_w10000_11026.Statement
+  Sorting.nine_w10267_10533.Statement
+  Sorting.nine_w10533_10790.Statement
+  Sorting.nine_w10790_11026.Statement
+  Sorting.nine_w11026_11264.Statement
+  Sorting.nine_w11026_11747.Statement
+  Sorting.nine_w11264_11499.Statement
+  Sorting.nine_w11499_11747.Statement
+  Sorting.nine_w1166_2081.Statement
+  Sorting.nine_w11747_12000.Statement
+  Sorting.nine_w11747_12354.Statement
+  Sorting.nine_w12000_12174.Statement
+  Sorting.nine_w12174_12287.Statement
+  Sorting.nine_w12287_12354.Statement
+  Sorting.nine_w12354_12359.Statement
+  Sorting.nine_w2081_2950.Statement
+  Sorting.nine_w2950_3771.Statement
+  Sorting.nine_w2950_5240.Statement
+  Sorting.nine_w3771_4495.Statement
+  Sorting.nine_w4495_5240.Statement
+  Sorting.nine_w5240_6000.Statement
+  Sorting.nine_w5240_7528.Statement
+  Sorting.nine_w6000_6564.Statement
+  Sorting.nine_w6564_7057.Statement
+  Sorting.nine_w7057_7528.Statement
+  Sorting.nine_w7528_7911.Statement
+  Sorting.nine_w7528_8803.Statement
+  Sorting.nine_w7911_8334.Statement
+  Sorting.nine_w8334_8803.Statement
+  Sorting.nine_w8803_10000.Statement
+  Sorting.nine_w8803_9215.Statement
+  Sorting.nine_w9215_9627.Statement
+  Sorting.nine_w9627_10000.Statement
+  Sorting.nine_witness_sound.Statement
   Sorting.s13_ge_43.Statement
   Sorting.s13_ge_44.Statement
   Sorting.s13_ge_45.Statement

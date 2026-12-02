@@ -1,0 +1,4 @@
+id = "nine_w2950_5240_by_evidence"
+parent = "nine_w2950_5240"
+children = ["nine_w2950_3771", "nine_w3771_4495", "nine_w4495_5240"]
+theorem = "Sorting.nine_w2950_5240_by_evidence"

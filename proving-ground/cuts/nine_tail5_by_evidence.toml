@@ -1,0 +1,4 @@
+id = "nine_tail5_by_evidence"
+parent = "nine_tail5"
+children = ["nine_witness_sound", "nine_w12354_12359", "nine_root_bridge"]
+theorem = "Sorting.nine_tail5_by_evidence"

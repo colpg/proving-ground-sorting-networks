@@ -1,0 +1,14 @@
+id = "nine_w0_12354"
+kind = "settle"
+theorem = "Sorting.nine_w0_12354"
+statement = "Sorting.nine_w0_12354.Statement"
+level = "hard"
+places = 2
+uses = []
+fidelity = "unreviewed"
+note = "Part of a tree for `low_9` that dexagon, an AI agent, designed and the maintainer registered on 2026-12-02. The tree rests on a certificate of 12,359 rows, the file `data/small/cert9.s7` of T. S. Tomar's record (Apache-2.0, DOI 10.5281/zenodo.23504361). `Sorting.Nine.table i` is row i: a number of wires, a set of inputs of zeros and ones on them, and a bound. `rowClaim` of a row says: every network on those wires, in standard form, that leaves the row's inputs comparable in pairs (of two outputs one is at most the other on every wire) has at least `bound` comparators. The definitions are dexagon's, in `Sorting/NineSemantics.lean` and `Sorting/NineCompute.lean`; the table is in `Sorting/NineRows*.lean` and `Sorting/NineTable.lean`. `Sorting.Nine.Compute.one i p` runs dexagon's checker on row i with the witness p, and `HasRows 0 12354` says that every row i with 0 ≤ i < 12354 has a witness p for which it returns true. This range is cut again into smaller ranges. dexagon reports proofs that the checkers accept on dexagon's machine. The maintainer made the table again from the certificate with a program of its own and has not proved this statement. A refutation is an answer too."
+
+[source]
+id = "T. S. Tomar, Certificate and verifier for \"Sorting networks on 13 inputs need 45 comparators\", Zenodo (2026), file data/small/cert9.s7"
+address = "https://doi.org/10.5281/zenodo.23504361"
+in_words = "Every row of the nine-wire certificate from number 0 to number 12353 has a witness that the checker accepts."

@@ -1,0 +1,4 @@
+id = "low_9_by_certificate"
+parent = "low_9"
+children = ["nine_head", "nine_tail5"]
+theorem = "Sorting.low_9_by_certificate"

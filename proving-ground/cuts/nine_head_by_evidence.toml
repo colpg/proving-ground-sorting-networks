@@ -1,0 +1,4 @@
+id = "nine_head_by_evidence"
+parent = "nine_head"
+children = ["nine_witness_sound", "nine_w0_12354"]
+theorem = "Sorting.nine_head_by_evidence"

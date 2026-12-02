@@ -1,4 +1,6 @@
 import Sorting.Defs
+import Sorting.NineTable
+import Sorting.NineCompute
 
 /-!
 # One named statement per problem
@@ -476,3 +478,55 @@ abbrev low9_trace_exists.Statement : Prop := ∃ t : Nat → Nat,
 abbrev low9_trace_sound.Statement : Prop := ∀ t : Nat → Nat,
   S11K.RangeOK t 0 12349 → S11K.wE (t 12348) = 9 → S11K.bE (t 12348) = 25 → Sorting.low_9.Statement
 end Sorting
+
+/-! ## The tree `nine` for `low_9`, designed by dexagon and registered on 2026-12-02
+
+Its statements, as dexagon wrote them, from here to the next such heading or the end of the file. Their definitions are in the modules
+`Sorting.NineSemantics`, `Sorting.NineTable`, `Sorting.NineCompute`, which this file imports.
+sha256 of the text: a6a6c48b05b28e961191509901a5c021d96e43f8b14938dd330c0e7563038ca9 -/
+
+namespace Sorting.Nine
+def Prefix (k : Nat) := ∀ i, i < k → rowClaim (table i)
+end Sorting.Nine
+abbrev Sorting.nine_head.Statement := Sorting.Nine.Prefix 12354
+abbrev Sorting.nine_tail5.Statement := Sorting.Nine.Prefix 12354 → Sorting.low_9.Statement
+
+abbrev Sorting.nine_witness_sound.Statement := ∀ i, i<12359 → ∀ p, Sorting.Nine.Compute.one i p=true → Sorting.Nine.Prefix i → Sorting.Nine.rowClaim (Sorting.Nine.table i)
+abbrev Sorting.nine_root_bridge.Statement := Sorting.Nine.rowClaim (Sorting.Nine.table 12358) → Sorting.low_9.Statement
+abbrev Sorting.nine_w0_12354.Statement := Sorting.Nine.Compute.HasRows 0 12354
+abbrev Sorting.nine_w0_2950.Statement := Sorting.Nine.Compute.HasRows 0 2950
+abbrev Sorting.nine_w0_1166.Statement := Sorting.Nine.Compute.HasRows 0 1166
+abbrev Sorting.nine_w1166_2081.Statement := Sorting.Nine.Compute.HasRows 1166 2081
+abbrev Sorting.nine_w2081_2950.Statement := Sorting.Nine.Compute.HasRows 2081 2950
+abbrev Sorting.nine_w2950_5240.Statement := Sorting.Nine.Compute.HasRows 2950 5240
+abbrev Sorting.nine_w2950_3771.Statement := Sorting.Nine.Compute.HasRows 2950 3771
+abbrev Sorting.nine_w3771_4495.Statement := Sorting.Nine.Compute.HasRows 3771 4495
+abbrev Sorting.nine_w4495_5240.Statement := Sorting.Nine.Compute.HasRows 4495 5240
+abbrev Sorting.nine_w5240_7528.Statement := Sorting.Nine.Compute.HasRows 5240 7528
+abbrev Sorting.nine_w5240_6000.Statement := Sorting.Nine.Compute.HasRows 5240 6000
+abbrev Sorting.nine_w6000_6564.Statement := Sorting.Nine.Compute.HasRows 6000 6564
+abbrev Sorting.nine_w6564_7057.Statement := Sorting.Nine.Compute.HasRows 6564 7057
+abbrev Sorting.nine_w7057_7528.Statement := Sorting.Nine.Compute.HasRows 7057 7528
+abbrev Sorting.nine_w7528_8803.Statement := Sorting.Nine.Compute.HasRows 7528 8803
+abbrev Sorting.nine_w7528_7911.Statement := Sorting.Nine.Compute.HasRows 7528 7911
+abbrev Sorting.nine_w7911_8334.Statement := Sorting.Nine.Compute.HasRows 7911 8334
+abbrev Sorting.nine_w8334_8803.Statement := Sorting.Nine.Compute.HasRows 8334 8803
+abbrev Sorting.nine_w8803_10000.Statement := Sorting.Nine.Compute.HasRows 8803 10000
+abbrev Sorting.nine_w8803_9215.Statement := Sorting.Nine.Compute.HasRows 8803 9215
+abbrev Sorting.nine_w9215_9627.Statement := Sorting.Nine.Compute.HasRows 9215 9627
+abbrev Sorting.nine_w9627_10000.Statement := Sorting.Nine.Compute.HasRows 9627 10000
+abbrev Sorting.nine_w10000_11026.Statement := Sorting.Nine.Compute.HasRows 10000 11026
+abbrev Sorting.nine_w10000_10267.Statement := Sorting.Nine.Compute.HasRows 10000 10267
+abbrev Sorting.nine_w10267_10533.Statement := Sorting.Nine.Compute.HasRows 10267 10533
+abbrev Sorting.nine_w10533_10790.Statement := Sorting.Nine.Compute.HasRows 10533 10790
+abbrev Sorting.nine_w10790_11026.Statement := Sorting.Nine.Compute.HasRows 10790 11026
+abbrev Sorting.nine_w11026_11747.Statement := Sorting.Nine.Compute.HasRows 11026 11747
+abbrev Sorting.nine_w11026_11264.Statement := Sorting.Nine.Compute.HasRows 11026 11264
+abbrev Sorting.nine_w11264_11499.Statement := Sorting.Nine.Compute.HasRows 11264 11499
+abbrev Sorting.nine_w11499_11747.Statement := Sorting.Nine.Compute.HasRows 11499 11747
+abbrev Sorting.nine_w11747_12354.Statement := Sorting.Nine.Compute.HasRows 11747 12354
+abbrev Sorting.nine_w11747_12000.Statement := Sorting.Nine.Compute.HasRows 11747 12000
+abbrev Sorting.nine_w12000_12174.Statement := Sorting.Nine.Compute.HasRows 12000 12174
+abbrev Sorting.nine_w12174_12287.Statement := Sorting.Nine.Compute.HasRows 12174 12287
+abbrev Sorting.nine_w12287_12354.Statement := Sorting.Nine.Compute.HasRows 12287 12354
+abbrev Sorting.nine_w12354_12359.Statement := Sorting.Nine.Compute.HasRows 12354 12359
