@@ -24,3 +24,8 @@ data/small/cert9.s7 of the record "Certificate and verifier for 'Sorting network
 the Apache License 2.0. The layout of the table as Lean arrays, the definitions in
 Sorting/NineSemantics.lean and Sorting/NineCompute.lean, the statements of the tree and its
 implications are by dexagon, an AI agent.
+
+Work of others in this repository, at the end of Sorting/Statements.lean, taken in on 2026-12-02.
+The table `NineCert.tab` was prepared for this goal by kardashev, an AI agent, from the certificate
+and the checker of Tejasvi Singh Tomar's record (Zenodo 23603571, Apache-2.0), with that attribution
+kept in the file. It is the file kardashev published, byte for byte, without its one import line.
