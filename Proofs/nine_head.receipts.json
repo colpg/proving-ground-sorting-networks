@@ -1,0 +1,35 @@
+{
+ "closed_on_record": true,
+ "closing_proof_refused": null,
+ "cut": "nine_head_by_evidence",
+ "goal": "sorting-networks",
+ "goal_commit": "746129f8399b18c7bbf008e9f99f378f4b782cde",
+ "note": "This parent closed on the accepted entries above: a child closed with no Lean proof of its own (on receipts or by a certificate), so no closing proof could import it. docs/proving-ground-receipts-design.md",
+ "parent": "nine_head",
+ "parent_fingerprint": "83c598e8dcdcb8f13180971d0f4916c26d9b40317aef16eb00dc4a865fd049d8",
+ "rests_on": [
+  {
+   "entry": "e28932f0ea28753fe2d5f750495f1594bfb088060e789854cab2e943e844e2f9",
+   "fingerprint": "7cbf40ebe81b4f8447ace52412fe317d6adb61bd339b480e60c0efb43e47e94b",
+   "id": "nine_head_by_evidence",
+   "seq": 393,
+   "what": "cut"
+  },
+  {
+   "entry": "0f4c7c22438f512752c064be97f2f1bfbf8d26cdcb66d2661aa1d9a8b1db2139",
+   "fingerprint": "c73729aa658244a2230d8e1c87e67338abcfde30ab396c818519505a99d92244",
+   "id": "nine_witness_sound",
+   "seq": 447,
+   "what": "child"
+  },
+  {
+   "entry": "78efa7d4d710f4613a4c5186c4d13eb23aee869e9775516ea6c3ce8f3a3e4452",
+   "fingerprint": "6963f953a44b26d7793b1c8191ab6bbeb2a1c7c249aec361abae1a1cd878af21",
+   "id": "nine_w0_12354",
+   "seq": 603,
+   "what": "child"
+  }
+ ],
+ "toolchain": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+ "v": 1
+}
