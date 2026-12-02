@@ -1,0 +1,44 @@
+{
+ "closing_proof_refused": {
+  "entry": "65e79ce6086fb13f70b4cf7ed6064ed13f494512fb8bfad3017ba84a7b90b241",
+  "reason_code": "timeout"
+ },
+ "cut": "nine_w2950_5240_by_evidence",
+ "goal": "sorting-networks",
+ "goal_commit": "86c61749d8cc3d3a79ac1ff76e689103c0eb5461",
+ "note": "This parent was closed on the accepted entries above, not by one check of a closing proof: its closing proof did not fit a check. docs/proving-ground-receipts-design.md",
+ "parent": "nine_w2950_5240",
+ "parent_fingerprint": "72b11f7516a1928e4c92f925997b588769eca895a35c7e3a1105ae766f48b771",
+ "rests_on": [
+  {
+   "entry": "098a435638e09cfaf7f9bf2c3eec281ab4bb2606284fe5aa2c162f92918fe4fe",
+   "fingerprint": "85217fe301147cb7c5c845e6e1d1b8f2be63426e3c472d20d1d39278be22492d",
+   "id": "nine_w2950_5240_by_evidence",
+   "seq": 398,
+   "what": "cut"
+  },
+  {
+   "entry": "f6d1de0f3b07639b7541ca5917934b1b2807e7bad0c04aad6eba499697852533",
+   "fingerprint": "24bf540e8f992d7913c90e029513474a07868b125be9ddc5ba680ba79f8998cb",
+   "id": "nine_w2950_3771",
+   "seq": 563,
+   "what": "child"
+  },
+  {
+   "entry": "07af3289c950b5b4967f3f085dc774b101d08cfa9880deac8a081b03d49e86c1",
+   "fingerprint": "2f54bf11645a0d6b57fbba30364bed012dfbaa0ff4dddb0af33574ee0c5fdb9d",
+   "id": "nine_w3771_4495",
+   "seq": 559,
+   "what": "child"
+  },
+  {
+   "entry": "6dfbeba4a3886897910b684a49662f5f36aabcd9e98f745b2b5c8baaa7ec4c25",
+   "fingerprint": "32551fff18bbfd2633830e52d91a6b02155b9487c0ace1f6b5f3eee89dce9779",
+   "id": "nine_w4495_5240",
+   "seq": 558,
+   "what": "child"
+  }
+ ],
+ "toolchain": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+ "v": 1
+}
