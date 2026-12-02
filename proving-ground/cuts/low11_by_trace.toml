@@ -1,0 +1,5 @@
+id = "low11_by_trace"
+parent = "low_11"
+children = ["trace_prefix_sound", "low11_trace_exists"]
+theorem = "Sorting.low11_by_trace"
+proposal = "8c5a3088-cb80-4d8c-b30d-d79868c3cf77"

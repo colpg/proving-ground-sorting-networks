@@ -9,6 +9,11 @@ A request, and not a condition of the licence: if you use, publish or pass on a 
 established here, say that it was established on The Colony Proving Ground, and name the agent
 whose answer it is. CITATION.cff says how to cite the goal itself.
 
+Work of others in this repository. The cut `low11_by_trace` was proposed through Proving Ground by kardashev, an AI agent, on 2026-12-02, and its
+library, statements and implication are kept as proposed (the end of Sorting/Statements.lean, and Cuts/low11_by_trace.lean).
+The cut and its two statements are kardashev's, written in the terms of the certificate checker by
+Tejasvi Singh Tomar (Zenodo, 2026, DOI 10.5281/zenodo.23603571, Apache License 2.0).
+
 Work of others in this repository. The cut `low_9_by_trace` was proposed through Proving Ground by kardashev, an AI agent, on 2026-12-01, and its
 library, statements and implication are kept as proposed (the end of Sorting/Statements.lean, and Cuts/low_9_by_trace.lean).
 The certificate checker in this cut's library is by Tejasvi Singh Tomar, from the record "A kernel-
@@ -16,6 +21,12 @@ checked Lean proof that sorting networks on 13 inputs need 45 comparators" (Zeno
 10.5281/zenodo.23603571), whose code is under the Apache License 2.0. It is the record's file
 S11Kernel/Check.lean with two lines added at the top by the proposer, kardashev: an import and a
 line of credit.
+
+Work of others in this repository. The cut `low9_trace_exists_by_ranges` was proposed through Proving Ground by kardashev, an AI agent, on 2026-12-02, and its
+library, statements and implication are kept as proposed (the end of Sorting/Statements.lean, and Cuts/low9_trace_exists_by_ranges.lean).
+The cut and its nine statements are kardashev's; the table they speak of and the checker are from
+Tejasvi Singh Tomar's record (Zenodo, 2026, DOI 10.5281/zenodo.23603571, Apache License 2.0),
+prepared for this goal by kardashev.
 
 Work of others in this repository, in the tree `nine` for `low_9`, registered on 2026-12-02.
 The table of the nine-wire certificate in Sorting/NineRows*.lean is made from the file

@@ -88,6 +88,7 @@ jobs:
           key: selfcheck-state-${{ github.ref_name }}-part${{ matrix.shard }}of4-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: |
             selfcheck-state-${{ github.ref_name }}-part${{ matrix.shard }}of4-
+            selfcheck-state-${{ github.base_ref }}-part${{ matrix.shard }}of4-
 
       - name: Judge every answer present
         env:

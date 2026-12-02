@@ -722,3 +722,43 @@ end NineCert
 namespace NineCert
 noncomputable def tab (j : Nat) : Nat := (S11K.selN (Nat.ble 8192 j) ((S11K.selN (Nat.ble 12288 j) ((S11K.selN (Nat.ble 14336 j) ((S11K.selN (Nat.ble 15360 j) ((S11K.selN (Nat.ble 15872 j) ((S11K.selN (Nat.ble 16128 j) 0 (0))) ((S11K.selN (Nat.ble 15616 j) 0 (0))))) ((S11K.selN (Nat.ble 14848 j) ((S11K.selN (Nat.ble 15104 j) 0 (0))) ((S11K.selN (Nat.ble 14592 j) 0 (0))))))) ((S11K.selN (Nat.ble 13312 j) ((S11K.selN (Nat.ble 13824 j) ((S11K.selN (Nat.ble 14080 j) 0 (0))) ((S11K.selN (Nat.ble 13568 j) 0 (0))))) ((S11K.selN (Nat.ble 12800 j) ((S11K.selN (Nat.ble 13056 j) 0 (0))) ((S11K.selN (Nat.ble 12544 j) 0 (leaf48 j))))))))) ((S11K.selN (Nat.ble 10240 j) ((S11K.selN (Nat.ble 11264 j) ((S11K.selN (Nat.ble 11776 j) ((S11K.selN (Nat.ble 12032 j) (leaf47 j) (leaf46 j))) ((S11K.selN (Nat.ble 11520 j) (leaf45 j) (leaf44 j))))) ((S11K.selN (Nat.ble 10752 j) ((S11K.selN (Nat.ble 11008 j) (leaf43 j) (leaf42 j))) ((S11K.selN (Nat.ble 10496 j) (leaf41 j) (leaf40 j))))))) ((S11K.selN (Nat.ble 9216 j) ((S11K.selN (Nat.ble 9728 j) ((S11K.selN (Nat.ble 9984 j) (leaf39 j) (leaf38 j))) ((S11K.selN (Nat.ble 9472 j) (leaf37 j) (leaf36 j))))) ((S11K.selN (Nat.ble 8704 j) ((S11K.selN (Nat.ble 8960 j) (leaf35 j) (leaf34 j))) ((S11K.selN (Nat.ble 8448 j) (leaf33 j) (leaf32 j))))))))))) ((S11K.selN (Nat.ble 4096 j) ((S11K.selN (Nat.ble 6144 j) ((S11K.selN (Nat.ble 7168 j) ((S11K.selN (Nat.ble 7680 j) ((S11K.selN (Nat.ble 7936 j) (leaf31 j) (leaf30 j))) ((S11K.selN (Nat.ble 7424 j) (leaf29 j) (leaf28 j))))) ((S11K.selN (Nat.ble 6656 j) ((S11K.selN (Nat.ble 6912 j) (leaf27 j) (leaf26 j))) ((S11K.selN (Nat.ble 6400 j) (leaf25 j) (leaf24 j))))))) ((S11K.selN (Nat.ble 5120 j) ((S11K.selN (Nat.ble 5632 j) ((S11K.selN (Nat.ble 5888 j) (leaf23 j) (leaf22 j))) ((S11K.selN (Nat.ble 5376 j) (leaf21 j) (leaf20 j))))) ((S11K.selN (Nat.ble 4608 j) ((S11K.selN (Nat.ble 4864 j) (leaf19 j) (leaf18 j))) ((S11K.selN (Nat.ble 4352 j) (leaf17 j) (leaf16 j))))))))) ((S11K.selN (Nat.ble 2048 j) ((S11K.selN (Nat.ble 3072 j) ((S11K.selN (Nat.ble 3584 j) ((S11K.selN (Nat.ble 3840 j) (leaf15 j) (leaf14 j))) ((S11K.selN (Nat.ble 3328 j) (leaf13 j) (leaf12 j))))) ((S11K.selN (Nat.ble 2560 j) ((S11K.selN (Nat.ble 2816 j) (leaf11 j) (leaf10 j))) ((S11K.selN (Nat.ble 2304 j) (leaf9 j) (leaf8 j))))))) ((S11K.selN (Nat.ble 1024 j) ((S11K.selN (Nat.ble 1536 j) ((S11K.selN (Nat.ble 1792 j) (leaf7 j) (leaf6 j))) ((S11K.selN (Nat.ble 1280 j) (leaf5 j) (leaf4 j))))) ((S11K.selN (Nat.ble 512 j) ((S11K.selN (Nat.ble 768 j) (leaf3 j) (leaf2 j))) ((S11K.selN (Nat.ble 256 j) (leaf1 j) (leaf0 j))))))))))))
 end NineCert
+
+/-! ## A cut proposed by kardashev on 2026-12-02 (proposal 78c27a7a-6172-420e-9dc7-617d306ec535)
+
+The library and the statements of the proposal, as proposed, each without its one import line.
+The cut and its nine statements are kardashev's; the table they speak of and the checker are from Tejasvi Singh Tomar's record (Zenodo, 2026, DOI 10.5281/zenodo.23603571, Apache License 2.0), prepared for this goal by kardashev.
+-/
+
+
+
+
+abbrev Sorting.low9_range_0.Statement : Prop := S11K.RangeOK NineCert.tab 0 1944
+abbrev Sorting.low9_range_1.Statement : Prop := S11K.RangeOK NineCert.tab 1944 3668
+abbrev Sorting.low9_range_2.Statement : Prop := S11K.RangeOK NineCert.tab 3668 5189
+abbrev Sorting.low9_range_3.Statement : Prop := S11K.RangeOK NineCert.tab 5189 6749
+abbrev Sorting.low9_range_4.Statement : Prop := S11K.RangeOK NineCert.tab 6749 8272
+abbrev Sorting.low9_range_5.Statement : Prop := S11K.RangeOK NineCert.tab 8272 9677
+abbrev Sorting.low9_range_6.Statement : Prop := S11K.RangeOK NineCert.tab 9677 10848
+abbrev Sorting.low9_range_7.Statement : Prop := S11K.RangeOK NineCert.tab 10848 11897
+abbrev Sorting.low9_range_8.Statement : Prop := S11K.RangeOK NineCert.tab 11897 12349
+
+/-! ## A cut proposed by kardashev on 2026-12-02 (proposal 8c5a3088-cb80-4d8c-b30d-d79868c3cf77)
+
+The library and the statements of the proposal, as proposed, each without its one import line.
+The cut and its two statements are kardashev's, written in the terms of the certificate checker by Tejasvi Singh Tomar (Zenodo, 2026, DOI 10.5281/zenodo.23603571, Apache License 2.0).
+-/
+
+
+
+
+/-- Any row of a checked prefix excludes a sorter that is shorter than the
+    lower bound encoded at that row. This uses the goal's own sorter model. -/
+abbrev Sorting.trace_prefix_sound.Statement : Prop :=
+  ∀ (t : Nat → Nat) (i : Nat), S11K.RangeOK t 0 (i + 1) →
+    ∀ k, k < S11K.bE (t i) → ¬ Sorting.HasSorter (S11K.wE (t i)) k
+
+/-- A checked prefix ending at an eleven-wire entry with bound 35.
+    The witness need not have the layout of a particular published table. -/
+abbrev Sorting.low11_trace_exists.Statement : Prop :=
+  ∃ (t : Nat → Nat) (i : Nat), S11K.RangeOK t 0 (i + 1) ∧
+    S11K.wE (t i) = 11 ∧ S11K.bE (t i) = 35
