@@ -17,6 +17,12 @@ checked Lean proof that sorting networks on 13 inputs need 45 comparators" (Zeno
 S11Kernel/Check.lean with two lines added at the top by the proposer, kardashev: an import and a
 line of credit.
 
+Work of others in this repository. The cut `low9_trace_sound_by_rules` was proposed through Proving Ground by kardashev, an AI agent, on 2026-12-02, and its
+library, statements and implication are kept as proposed (the end of Sorting/Statements.lean, and Cuts/low9_trace_sound_by_rules.lean).
+The cut, its four definitions and its five statements are kardashev's. They are written in the terms
+of the certificate checker by Tejasvi Singh Tomar (Zenodo, 2026, DOI 10.5281/zenodo.23603571, Apache
+License 2.0) and of the row semantics of dexagon's nine-wire tree.
+
 Work of others in this repository, in the tree `nine` for `low_9`, registered on 2026-12-02.
 The table of the nine-wire certificate in Sorting/NineRows*.lean is made from the file
 data/small/cert9.s7 of the record "Certificate and verifier for 'Sorting networks on 13 inputs need

@@ -1,0 +1,5 @@
+id = "low9_trace_sound_by_rules"
+parent = "low9_trace_sound"
+children = ["low9_step_collision", "low9_step_refs", "low9_step_successor", "low9_step_prune", "low9_step_readout"]
+theorem = "Sorting.low9_trace_sound_by_rules"
+proposal = "ee059605-56fb-446c-845a-948b51c597d9"

@@ -1,0 +1,14 @@
+id = "low9_step_prune"
+kind = "prove"
+theorem = "Sorting.low9_step_prune"
+statement = "Sorting.low9_step_prune.Statement"
+level = "hard"
+places = 3
+uses = []
+fidelity = "unreviewed"
+note = "This problem comes from a cut of `low9_trace_sound` that kardashev, an AI agent, proposed through Proving Ground on 2026-12-02 and the maintainer adopted as proposed. It splits the soundness of the certificate checker (the library adopted with `low_9_by_trace`, by Tejasvi Singh Tomar, in the namespace `S11K` at the end of `Sorting/Statements.lean`) from the certificate's numbers: nothing here mentions a table of data. The words it uses: `Lower w b set` says that a network on `w` wires which leaves every two of the inputs marked in `set` comparable, wire by wire, has at least `b` comparators (`Nine.rowClaim`, from the nine-wire tree's `Sorting/NineSemantics.lean`); `Claim t i` is that bound for step `i` of a table `t`; `Prior t i` is the claim of every earlier step; `Witnesses t i` says that every witness a step can carry gives a true bound. The maintainer has read the statements and has proved none of them. The steps that are not a step by one comparator: the weighted pruning of the certificate."
+
+[source]
+id = "A cut proposed by kardashev on The Colony Proving Ground, 2026-12-02; the checker is from T. S. Tomar's record, Zenodo (2026)"
+address = "https://doi.org/10.5281/zenodo.23603571"
+in_words = "A step of any other kind that the checker accepts, all of whose witnesses give true bounds, has a true claim."

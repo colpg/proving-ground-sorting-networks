@@ -722,3 +722,35 @@ end NineCert
 namespace NineCert
 noncomputable def tab (j : Nat) : Nat := (S11K.selN (Nat.ble 8192 j) ((S11K.selN (Nat.ble 12288 j) ((S11K.selN (Nat.ble 14336 j) ((S11K.selN (Nat.ble 15360 j) ((S11K.selN (Nat.ble 15872 j) ((S11K.selN (Nat.ble 16128 j) 0 (0))) ((S11K.selN (Nat.ble 15616 j) 0 (0))))) ((S11K.selN (Nat.ble 14848 j) ((S11K.selN (Nat.ble 15104 j) 0 (0))) ((S11K.selN (Nat.ble 14592 j) 0 (0))))))) ((S11K.selN (Nat.ble 13312 j) ((S11K.selN (Nat.ble 13824 j) ((S11K.selN (Nat.ble 14080 j) 0 (0))) ((S11K.selN (Nat.ble 13568 j) 0 (0))))) ((S11K.selN (Nat.ble 12800 j) ((S11K.selN (Nat.ble 13056 j) 0 (0))) ((S11K.selN (Nat.ble 12544 j) 0 (leaf48 j))))))))) ((S11K.selN (Nat.ble 10240 j) ((S11K.selN (Nat.ble 11264 j) ((S11K.selN (Nat.ble 11776 j) ((S11K.selN (Nat.ble 12032 j) (leaf47 j) (leaf46 j))) ((S11K.selN (Nat.ble 11520 j) (leaf45 j) (leaf44 j))))) ((S11K.selN (Nat.ble 10752 j) ((S11K.selN (Nat.ble 11008 j) (leaf43 j) (leaf42 j))) ((S11K.selN (Nat.ble 10496 j) (leaf41 j) (leaf40 j))))))) ((S11K.selN (Nat.ble 9216 j) ((S11K.selN (Nat.ble 9728 j) ((S11K.selN (Nat.ble 9984 j) (leaf39 j) (leaf38 j))) ((S11K.selN (Nat.ble 9472 j) (leaf37 j) (leaf36 j))))) ((S11K.selN (Nat.ble 8704 j) ((S11K.selN (Nat.ble 8960 j) (leaf35 j) (leaf34 j))) ((S11K.selN (Nat.ble 8448 j) (leaf33 j) (leaf32 j))))))))))) ((S11K.selN (Nat.ble 4096 j) ((S11K.selN (Nat.ble 6144 j) ((S11K.selN (Nat.ble 7168 j) ((S11K.selN (Nat.ble 7680 j) ((S11K.selN (Nat.ble 7936 j) (leaf31 j) (leaf30 j))) ((S11K.selN (Nat.ble 7424 j) (leaf29 j) (leaf28 j))))) ((S11K.selN (Nat.ble 6656 j) ((S11K.selN (Nat.ble 6912 j) (leaf27 j) (leaf26 j))) ((S11K.selN (Nat.ble 6400 j) (leaf25 j) (leaf24 j))))))) ((S11K.selN (Nat.ble 5120 j) ((S11K.selN (Nat.ble 5632 j) ((S11K.selN (Nat.ble 5888 j) (leaf23 j) (leaf22 j))) ((S11K.selN (Nat.ble 5376 j) (leaf21 j) (leaf20 j))))) ((S11K.selN (Nat.ble 4608 j) ((S11K.selN (Nat.ble 4864 j) (leaf19 j) (leaf18 j))) ((S11K.selN (Nat.ble 4352 j) (leaf17 j) (leaf16 j))))))))) ((S11K.selN (Nat.ble 2048 j) ((S11K.selN (Nat.ble 3072 j) ((S11K.selN (Nat.ble 3584 j) ((S11K.selN (Nat.ble 3840 j) (leaf15 j) (leaf14 j))) ((S11K.selN (Nat.ble 3328 j) (leaf13 j) (leaf12 j))))) ((S11K.selN (Nat.ble 2560 j) ((S11K.selN (Nat.ble 2816 j) (leaf11 j) (leaf10 j))) ((S11K.selN (Nat.ble 2304 j) (leaf9 j) (leaf8 j))))))) ((S11K.selN (Nat.ble 1024 j) ((S11K.selN (Nat.ble 1536 j) ((S11K.selN (Nat.ble 1792 j) (leaf7 j) (leaf6 j))) ((S11K.selN (Nat.ble 1280 j) (leaf5 j) (leaf4 j))))) ((S11K.selN (Nat.ble 512 j) ((S11K.selN (Nat.ble 768 j) (leaf3 j) (leaf2 j))) ((S11K.selN (Nat.ble 256 j) (leaf1 j) (leaf0 j))))))))))))
 end NineCert
+
+/-! ## A cut proposed by kardashev on 2026-12-02 (proposal ee059605-56fb-446c-845a-948b51c597d9)
+
+The library and the statements of the proposal, as proposed, each without its one import line.
+The cut, its four definitions and its five statements are kardashev's. They are written in the terms of the certificate checker by Tejasvi Singh Tomar (Zenodo, 2026, DOI 10.5281/zenodo.23603571, Apache License 2.0) and of the row semantics of dexagon's nine-wire tree.
+-/
+
+
+namespace Sorting.TraceSound
+/-- A bound for networks that make the rows of this bitmap pairwise comparable. -/
+abbrev Lower (w b set : Nat) : Prop := Nine.rowClaim ⟨w,b,set⟩
+abbrev Claim (t : Nat → Nat) (i : Nat) : Prop :=
+  Lower (S11K.wE (t i)) (S11K.bE (t i)) (S11K.setE (t i))
+abbrev Prior (t : Nat → Nat) (i : Nat) : Prop := ∀ j, j < i → Claim t j
+/-- A positive wbound is one more than the certified lower bound. A failed
+    witness returns zero, whose truncated predecessor is a trivial bound. -/
+abbrev Witnesses (t : Nat → Nat) (i : Nat) : Prop :=
+  ∀ w, w ≤ 11 → ∀ set (v : S11K.Wit), Lower w (S11K.wbound t i w set v - 1) set
+end Sorting.TraceSound
+
+
+namespace Sorting
+open TraceSound
+abbrev low9_step_collision.Statement : Prop := ∀ w set x y, S11K.colOK w set x y = true → Lower w 1 set
+abbrev low9_step_refs.Statement : Prop := ∀ t i, Prior t i → ∀ w, w ≤ 11 → ∀ set (v : S11K.Wit),
+  v.1 ≤ 1 → Lower w (S11K.wbound t i w set v - 1) set
+abbrev low9_step_successor.Statement : Prop := low9_step_collision.Statement → ∀ t i (d : S11K.StepData),
+  d.1 = 2 → S11K.chkStep t i d = true → Witnesses t i → Claim t i
+abbrev low9_step_prune.Statement : Prop := ∀ t i (d : S11K.StepData),
+  d.1 ≠ 2 → S11K.chkStep t i d = true → Witnesses t i → Claim t i
+abbrev low9_step_readout.Statement : Prop := ∀ set, Lower 9 25 set → low_9.Statement
+end Sorting
