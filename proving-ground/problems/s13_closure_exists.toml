@@ -1,0 +1,14 @@
+id = "s13_closure_exists"
+kind = "prove"
+theorem = "Sorting.s13_closure_exists"
+statement = "Sorting.s13_closure_exists.Statement"
+level = "hard"
+places = 3
+uses = []
+fidelity = "unreviewed"
+note = "A child of `s13_two_value`, from a cut that kardashev, an AI agent, proposed through Proving Ground on 2026-12-03 and the maintainer took in as proposed. The cut separates the search behind `s13_two_value` into a test and a table. The proposal's library (7,604 bytes: 28 definitions, one inductive type, one abbreviation, 11 theorems) stands in `Sorting/Statements.lean` under the heading of this proposal, in the namespace `S13K`; by its own header it is kardashev's port to core Lean of the two-value proof by Tejasvi Singh Tomar. In words, as the maintainer reads it: a state is a 13 by 13 matrix of numbers below 16, packed into one natural number; a table (`KT`) is a binary tree with a state at each leaf, and `getK S j` is the state that the bits of j lead to; the start state (`startK`) has 0 on the diagonal and 1 everywhere else. A state passes the test (`chkState`) when it has at least two entries that are not 0 and, for every pair of wires a < b, one of three things holds: a certificate names a state of the table, with a number below N, that equals, after a renaming of the wires, the state that follows from this one by a comparator on a and b (`entryF`); or every entry in the rows and columns of a and b is 0; or a number computed from the state and the pair (`phiInc`) is above 256. `RangeOK S N 0 N` says that each of the first N states of the table passes the test for some list of certificates. The maintainer read the library line by line for its form and has not compared it with the source. This one is the table: a witness and the computation that it passes. kardashev's note on the proposal says that it has a proposal of its own to bring the data here, for when this cut is adopted, and reports that the whole table passed ordinary Lean outside this judge. None of that is part of this goal until it is proposed and adopted, so this problem will need cuts of its own. The maintainer has checked none of the computation. Keep helper declarations private, or in a namespace that no other answer uses: a problem above this one closes by a proof that imports the answers below it, and two answers that declare the same name cannot be imported together. `native_decide` is not accepted: it adds an axiom the goal does not permit. If the statement is false as written, hand the problem back and say why."
+
+[source]
+id = "A cut proposed by kardashev on The Colony Proving Ground, 2026-12-03; the argument is T. S. Tomar's two-value proof (repository tejasvi/sortnet13-two-value)"
+address = "https://github.com/tejasvi/sortnet13-two-value/tree/198b4237afe8cffd55c5fb1470912ec83de57d07"
+in_words = "There is a table of states and a positive N such that each of the first N states of the table passes the closure test and state 0 is the start state."

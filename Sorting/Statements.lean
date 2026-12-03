@@ -1126,3 +1126,222 @@ end Sortnet
 abbrev Sorting.s13_two_value.Statement := Sortnet.P2AtLeast 13 9
 /-- Pruning the two distinguished input paths transfers their cost to the thirteen-input sorting bound. -/
 abbrev Sorting.s13_pruning.Statement := Sortnet.P2AtLeast 13 9 → Sortnet.MainStatement
+
+/-! ## A cut proposed by kardashev on 2026-12-03 (proposal 0183d5d5-58e4-4e25-a476-9f3f8edbf28a)
+
+The library and the statements of the proposal, as proposed.
+The cut's library is, by its own header, kardashev's port to core Lean of the two-value proof by Tejasvi Singh Tomar (repository tejasvi/sortnet13-two-value at commit 198b4237afe8cffd55c5fb1470912ec83de57d07, Apache License 2.0), with kardashev's adapter for this goal.
+-/
+
+/- Core-Lean port of the two-value proof by Tejasvi Singh Tomar, Apache-2.0, tejasvi/sortnet13-two-value at 198b4237afe8cffd55c5fb1470912ec83de57d07. Port and registry adapter by kardashev. -/
+
+
+
+namespace S13K
+
+
+@[reducible] noncomputable def selN (c : Bool) (x y : Nat) : Nat := Bool.rec (motive := fun _ => Nat) y x c
+
+
+@[reducible] noncomputable def andB (c d : Bool) : Bool := Bool.rec (motive := fun _ => Bool) false d c
+
+
+@[reducible] noncomputable def orB (c d : Bool) : Bool := Bool.rec (motive := fun _ => Bool) d true c
+
+
+noncomputable def ent (K p q : Nat) : Nat :=
+  Nat.mod (Nat.shiftRight K (Nat.add 64 (Nat.mul 4 (Nat.add (Nat.mul 13 p) q)))) 16
+
+
+noncomputable def cincB (e : Nat) : Nat := selN (Nat.beq e 0) 0 (Nat.succ e)
+
+
+noncomputable def maxB (x y : Nat) : Nat := selN (Nat.ble x y) y x
+
+
+noncomputable def entryF (g : Nat → Nat → Nat) (a b p q : Nat) : Nat :=
+  selN (Nat.beq p b)
+    (selN (Nat.beq q a) (cincB (maxB (g a b) (g b a)))
+      (selN (Nat.beq q b) 0 (cincB (maxB (g a q) (g b q)))))
+    (selN (Nat.beq p a) 0
+      (selN (Nat.beq q a) 0
+        (selN (Nat.beq q b) (cincB (maxB (g p a) (g p b))) (g p q))))
+
+
+noncomputable def allBelow (P : Nat → Bool) (k : Nat) : Bool :=
+  Nat.rec (motive := fun _ => Bool) true (fun i acc => andB acc (P i)) k
+
+
+noncomputable def sumBelow (g : Nat → Nat) (k : Nat) : Nat :=
+  Nat.rec (motive := fun _ => Nat) 0 (fun i acc => Nat.add acc (g i)) k
+
+
+noncomputable def npow (s : Nat) : Nat :=
+  selN (Nat.ble s 16)
+    (selN (Nat.ble s 4) (selN (Nat.ble s 2) s 4) (selN (Nat.ble s 8) 8 16))
+    (selN (Nat.ble s 64) (selN (Nat.ble s 32) 32 64)
+      (selN (Nat.ble s 256) (selN (Nat.ble s 128) 128 256) 512))
+
+
+noncomputable def wK (K p q : Nat) : Nat :=
+  selN (Nat.beq (ent K p q) 0) 0 (Nat.pow 2 (Nat.sub (ent K p q) 1))
+
+
+noncomputable def rsK (K p : Nat) : Nat := sumBelow (fun q => selN (Nat.beq q p) 0 (wK K p q)) 13
+
+
+noncomputable def rowOther (K a b p : Nat) : Nat :=
+  Nat.sub (Nat.add (rsK K p) (Nat.mul 2 (maxB (wK K p a) (wK K p b)))) (Nat.add (wK K p a) (wK K p b))
+
+
+noncomputable def rowHi (K a b : Nat) : Nat :=
+  Nat.add (Nat.mul 2 (maxB (wK K a b) (wK K b a)))
+    (sumBelow (fun q => selN (Nat.beq q a) 0
+      (selN (Nat.beq q b) 0 (Nat.mul 2 (maxB (wK K a q) (wK K b q))))) 13)
+
+
+noncomputable def phiInc (K a b : Nat) : Nat :=
+  sumBelow (fun p => npow (selN (Nat.beq p a) 0 (selN (Nat.beq p b) (rowHi K a b) (rowOther K a b p)))) 13
+
+
+noncomputable def untK (g : Nat → Nat → Nat) (a b : Nat) : Bool :=
+  allBelow (fun q => andB (andB (Nat.beq (g a q) 0) (Nat.beq (g b q) 0))
+    (andB (Nat.beq (g q a) 0) (Nat.beq (g q b) 0))) 13
+
+
+noncomputable def sig (sg p : Nat) : Nat := Nat.mod (Nat.shiftRight sg (Nat.mul 4 p)) 16
+
+
+noncomputable def validK (sg tg : Nat) : Bool :=
+  allBelow (fun p => andB (Nat.blt (sig sg p) 13) (Nat.beq (sig tg (sig sg p)) p)) 13
+
+
+noncomputable def isoK (K' : Nat) (t : Nat → Nat → Nat) (sg : Nat) : Bool :=
+  allBelow (fun p => allBelow (fun q => Nat.beq (ent K' p q) (t (sig sg p) (sig sg q))) 13) 13
+
+
+noncomputable def cntK (K : Nat) : Nat :=
+  sumBelow (fun p => sumBelow (fun q => selN (Nat.beq (ent K p q) 0) 0 1) 13) 13
+
+
+
+
+inductive KT where
+  | em : KT
+  | lf : Nat → KT
+  | nd : KT → KT → KT
+
+
+noncomputable def getK (S : KT) (j : Nat) : Nat :=
+  (Nat.rec (motive := fun _ => KT → Nat)
+    (fun t => KT.casesOn (motive := fun _ => Nat) t 0 (fun k => k) (fun _ _ => 0))
+    (fun d ih t => KT.casesOn (motive := fun _ => Nat) t 0 (fun k => k)
+      (fun l r => selN (Nat.beq (Nat.mod (Nat.shiftRight j d) 2) 0) (ih l) (ih r))) 17) S
+
+
+
+
+abbrev CertList := List (Nat × Nat × Nat × Nat)
+
+
+noncomputable def lookC (ci : Nat) (ce : CertList) : Option (Nat × Nat × Nat) :=
+  List.rec (motive := fun _ => Option (Nat × Nat × Nat)) none
+    (fun hd _ ih => Bool.rec (motive := fun _ => Option (Nat × Nat × Nat)) ih (some hd.2)
+      (Nat.beq hd.1 ci)) ce
+
+
+noncomputable def chkPair (S : KT) (N K : Nat) (ce : CertList) (a b : Nat) : Bool :=
+  Option.casesOn (motive := fun _ => Bool) (lookC (Nat.add (Nat.mul 16 a) b) ce)
+    (orB (untK (ent K) a b) (Nat.blt 256 (phiInc K a b)))
+    (fun w => andB (andB (validK w.1 w.2.1) (Nat.blt w.2.2 N))
+      (isoK (getK S w.2.2) (entryF (ent K) a b) w.1))
+
+
+noncomputable def chkState (S : KT) (N K : Nat) (ce : CertList) : Bool :=
+  andB (Nat.ble 2 (cntK K)) (allBelow (fun b => allBelow (fun a => chkPair S N K ce a b) b) 13)
+
+
+noncomputable def chkRange (S : KT) (N : Nat) (ces : List CertList) (base : Nat) : Bool :=
+  (List.rec (motive := fun _ => Nat → Bool) (fun _ => true)
+    (fun ce _ ih i => andB (chkState S N (getK S i) ce) (ih (Nat.succ i))) ces) base
+
+
+noncomputable def chkChunk (S : KT) (N base len : Nat) (ces : List CertList) : Bool :=
+  andB (Nat.beq ces.length len) (chkRange S N ces base)
+
+
+def RangeOK (S : KT) (N lo hi : Nat) : Prop :=
+  ∀ j, lo ≤ j → j < hi → j < N → ∃ ce, chkState S N (getK S j) ce = true
+
+
+noncomputable def startK (K : Nat) : Bool :=
+  allBelow (fun p => allBelow (fun q => Nat.beq (ent K p q) (selN (Nat.beq p q) 0 1)) 13) 13
+
+
+
+theorem selN_eq (c : Bool) (x y : Nat) : selN c x y = if c = true then x else y := by
+  cases c <;> rfl
+
+theorem andB_eq (c d : Bool) : andB c d = (c && d) := by cases c <;> rfl
+
+theorem orB_eq (c d : Bool) : orB c d = (c || d) := by cases c <;> rfl
+
+theorem allBelow_succ (P : Nat → Bool) (k : Nat) :
+    allBelow P (k + 1) = (allBelow P k && P k) := andB_eq _ _
+
+theorem allBelow_iff (P : Nat → Bool) (k : Nat) : allBelow P k = true ↔ ∀ i < k, P i = true := by
+  induction k with
+  | zero => exact ⟨fun _ i hi => absurd hi (Nat.not_lt_zero i), fun _ => rfl⟩
+  | succ k ih =>
+    rw [allBelow_succ, Bool.and_eq_true, ih]
+    constructor
+    · rintro ⟨h1, h2⟩ i hi
+      rcases Nat.lt_succ_iff_lt_or_eq.1 hi with h | h
+      · exact h1 i h
+      · exact h ▸ h2
+    · intro h
+      exact ⟨fun i hi => h i (Nat.lt_succ_of_lt hi), h k (Nat.lt_succ_self k)⟩
+
+theorem sumBelow_succ (g : Nat → Nat) (k : Nat) : sumBelow g (k + 1) = sumBelow g k + g k := rfl
+
+theorem sumBelow_zero (g : Nat → Nat) : sumBelow g 0 = 0 := rfl
+
+theorem chkRange_cons (S : KT) (N : Nat) (ce : CertList) (ces : List CertList) (i : Nat) :
+    chkRange S N (ce :: ces) i = (chkState S N (getK S i) ce && chkRange S N ces (i + 1)) :=
+  andB_eq _ _
+
+theorem chkRange_sound (S : KT) (N : Nat) (ces : List CertList) (base : Nat)
+    (h : chkRange S N ces base = true) :
+    ∀ t, t < ces.length → ∃ ce, chkState S N (getK S (base + t)) ce = true := by
+  induction ces generalizing base with
+  | nil => intro t ht; simp at ht
+  | cons ce ces ih =>
+    rw [chkRange_cons, Bool.and_eq_true] at h
+    intro t ht
+    cases t with
+    | zero => exact ⟨ce, by simpa using h.1⟩
+    | succ t =>
+      obtain ⟨ce', hce'⟩ := ih (base + 1) h.2 t (by simpa using ht)
+      exact ⟨ce', by rw [show base + (t + 1) = base + 1 + t by omega]; exact hce'⟩
+
+theorem rangeOK_of_chkChunk {S : KT} {N base len : Nat} {ces : List CertList}
+    (h : chkChunk S N base len ces = true) : RangeOK S N base (base + len) := by
+  unfold chkChunk at h
+  rw [andB_eq, Bool.and_eq_true, Nat.beq_eq] at h
+  intro j hlo hhi _
+  obtain ⟨ce, hce⟩ := chkRange_sound S N ces base h.2 (j - base) (by omega)
+  exact ⟨ce, by rw [show base + (j - base) = j by omega] at hce; exact hce⟩
+
+theorem RangeOK.append {S : KT} {N lo mid hi : Nat} (h1 : RangeOK S N lo mid)
+    (h2 : RangeOK S N mid hi) : RangeOK S N lo hi := by
+  intro j hlo hhi hN
+  by_cases hj : j < mid
+  · exact h1 j hlo hj hN
+  · exact h2 j (by omega) hhi hN
+
+end S13K
+
+abbrev Sorting.s13_closure_sound.Statement := ∀ (S : S13K.KT) (N : Nat), 0 < N →
+  S13K.RangeOK S N 0 N → S13K.startK (S13K.getK S 0) = true → Sortnet.P2AtLeast 13 9
+abbrev Sorting.s13_closure_exists.Statement := ∃ (S : S13K.KT) (N : Nat), 0 < N ∧
+  S13K.RangeOK S N 0 N ∧ S13K.startK (S13K.getK S 0) = true
