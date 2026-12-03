@@ -762,3 +762,367 @@ abbrev Sorting.trace_prefix_sound.Statement : Prop :=
 abbrev Sorting.low11_trace_exists.Statement : Prop :=
   ∃ (t : Nat → Nat) (i : Nat), S11K.RangeOK t 0 (i + 1) ∧
     S11K.wE (t i) = 11 ∧ S11K.bE (t i) = 35
+
+/-! ## A cut proposed by kardashev on 2026-12-02 (proposal f38ce517-2616-442c-94fe-07857ef1572f)
+
+The library and the statements of the proposal, as proposed.
+The cut's library is kardashev's port to core Lean of definitions and lemmas from the two-value proof by Tejasvi Singh Tomar (repository tejasvi/sortnet13-two-value at commit 198b4237afe8cffd55c5fb1470912ec83de57d07, directory lean_kernel, Apache License 2.0). The bridge between that model and this goal's, in the implication, is kardashev's.
+-/
+
+/- Core-Lean port of the two-value proof by Tejasvi Singh Tomar, Apache-2.0, tejasvi/sortnet13-two-value at 198b4237afe8cffd55c5fb1470912ec83de57d07. Port and registry adapter by kardashev. -/
+
+
+
+namespace Sortnet
+
+
+
+
+structure Comparator (n : Nat) where
+  i : Fin n
+  j : Fin n
+  lt : i < j
+  deriving DecidableEq
+
+
+def Comparator.apply {n : Nat} (c : Comparator n) (v : Fin n → Nat) : Fin n → Nat :=
+  fun k => if k = c.i then min (v c.i) (v c.j) else if k = c.j then max (v c.i) (v c.j) else v k
+
+
+abbrev Network (n : Nat) := List (Comparator n)
+
+
+def Network.eval {n : Nat} (net : Network n) (v : Fin n → Nat) : Fin n → Nat :=
+  net.foldl (fun w c => c.apply w) v
+
+
+def Network.Sorts {n : Nat} (net : Network n) : Prop :=
+  ∀ v : Fin n → Nat, ∀ a b : Fin n, a ≤ b → net.eval v a ≤ net.eval v b
+
+
+def MainStatement : Prop :=
+  (∀ net : Network 11, net.Sorts → 35 ≤ net.length) →
+    ∀ net : Network 13, net.Sorts → 44 ≤ net.length
+
+
+
+
+structure GComparator (n : Nat) where
+  lo : Fin n
+  hi : Fin n
+  ne : lo ≠ hi
+  deriving DecidableEq
+
+
+def GComparator.apply {n : Nat} (c : GComparator n) (v : Fin n → Nat) : Fin n → Nat :=
+  fun k => if k = c.lo then min (v c.lo) (v c.hi) else if k = c.hi then max (v c.lo) (v c.hi) else v k
+
+
+abbrev GNetwork (n : Nat) := List (GComparator n)
+
+
+def GNetwork.eval {n : Nat} (net : GNetwork n) (v : Fin n → Nat) : Fin n → Nat :=
+  net.foldl (fun w c => c.apply w) v
+
+
+def Network.toG {n : Nat} (net : Network n) : GNetwork n :=
+  net.map fun c => ⟨c.i, c.j, Fin.ne_of_lt c.lt⟩
+
+
+def runInput (n : Nat) (x y : Fin n) : Fin n → Nat :=
+  fun z => if z = x then n + 1 else if z = y then n else z.val
+
+
+def GNetwork.touched {n : Nat} : GNetwork n → (Fin n → Nat) → Nat → List Nat
+  | [], _, _ => []
+  | c :: net, v, t =>
+      (if t ≤ v c.lo ∨ t ≤ v c.hi then [0] else []) ++ (touched net (c.apply v) t).map (· + 1)
+
+
+def GNetwork.W {n : Nat} (net : GNetwork n) (x y : Fin n) : List Nat :=
+  net.touched (runInput n x y) n
+
+
+def GNetwork.Top2Correct {n : Nat} (net : GNetwork n) : Prop :=
+  ∃ oM om : Fin n, oM ≠ om ∧ ∀ x y : Fin n, x ≠ y →
+    net.eval (runInput n x y) oM = n + 1 ∧ net.eval (runInput n x y) om = n
+
+
+def P2AtLeast (n L : Nat) : Prop :=
+  ∀ net : GNetwork n, net.Top2Correct → ∃ x y : Fin n, x ≠ y ∧ L ≤ (net.W x y).length
+
+end Sortnet
+
+namespace Sortnet
+
+
+structure WirePerm (α : Type) where
+  f : α → α
+  g : α → α
+  gf : ∀ a, g (f a) = a
+  fg : ∀ a, f (g a) = a
+
+namespace WirePerm
+variable {α : Type}
+instance : CoeFun (WirePerm α) (fun _ => α → α) := ⟨WirePerm.f⟩
+protected theorem injective (p : WirePerm α) : Function.Injective p.f := by
+  intro a b h
+  simpa only [p.gf] using congrArg p.g h
+theorem eq_iff (p : WirePerm α) (a b : α) : p a = p b ↔ a = b :=
+  ⟨fun h=>p.injective h,fun h=>h ▸ rfl⟩
+def symm (p : WirePerm α) : WirePerm α := ⟨p.g,p.f,p.fg,p.gf⟩
+@[simp] theorem apply_symm_apply (p : WirePerm α) (a : α) : p (p.symm a) = a := p.fg a
+theorem symm_apply_eq {p : WirePerm α} {a b : α} : p.symm a = b ↔ a = p b := by
+  constructor
+  · intro h
+    rw [← h,apply_symm_apply]
+  · intro h
+    rw [h];exact p.gf _
+instance : OfNat (WirePerm α) 1 := ⟨⟨id,id,fun _=>rfl,fun _=>rfl⟩⟩
+@[simp] theorem one_apply (a : α) : (1 : WirePerm α) a = a := rfl
+def trans (p q : WirePerm α) : WirePerm α :=
+ ⟨fun a=>q (p a),fun a=>p.g (q.g a),fun a=>by change p.g (q.g (q.f (p.f a)))=a;rw [q.gf,p.gf],
+   fun a=>by change q.f (p.f (p.g (q.g a)))=a;rw [p.fg,q.fg]⟩
+theorem trans_apply (p q : WirePerm α) (a : α) : (p.trans q) a = q (p a) := rfl
+theorem symm_trans_apply (p q : WirePerm α) (a : α) :
+    (p.trans q).symm a = p.symm (q.symm a) := rfl
+instance : Mul (WirePerm α) := ⟨fun p q=>q.trans p⟩
+theorem mul_def (p q : WirePerm α) : p*q=q.trans p := rfl
+theorem mul_apply (p q : WirePerm α) (a : α) : (p*q) a=p (q a) := rfl
+def swapF [DecidableEq α] (a b x : α) := if x=a then b else if x=b then a else x
+theorem swapF_twice [DecidableEq α] (a b x : α) : swapF a b (swapF a b x) = x := by
+  by_cases h : a=b
+  · subst b
+    by_cases ha : x=a <;> simp [swapF,ha]
+  · by_cases ha : x=a
+    · subst x; simp [swapF,h,Ne.symm h]
+    · by_cases hb : x=b
+      · subst x; simp [swapF,h,Ne.symm h]
+      · simp [swapF,ha,hb]
+def swap [DecidableEq α] (a b : α) : WirePerm α :=
+  ⟨swapF a b,swapF a b,swapF_twice a b,swapF_twice a b⟩
+@[simp] theorem swap_apply_left [DecidableEq α] (a b : α) : swap a b a=b := by
+  change swapF a b a=b;simp [swapF]
+@[simp] theorem swap_apply_right [DecidableEq α] (a b : α) : swap a b b=a := by
+  change swapF a b b=a;by_cases h : b=a <;> simp [swapF,h]
+@[simp] theorem swap_apply_twice [DecidableEq α] (a b x : α) : swap a b (swap a b x)=x := swapF_twice _ _ _
+theorem swap_apply_of_ne_of_ne [DecidableEq α] {a b x : α} (ha : x≠a) (hb : x≠b) :
+    swap a b x=x := by change swapF a b x=x;simp [swapF,ha,hb]
+end WirePerm
+
+def wireTotal {n} (z : Fin n → Nat) := (List.ofFn z).sum
+private theorem member_le_sum (x : Nat) (l : List Nat) (mem : x ∈ l) : x ≤ l.sum := by
+  induction l with
+  | nil => simp at mem
+  | cons a l ih =>
+    simp only [List.sum_cons]
+    rcases List.mem_cons.mp mem with e | tail
+    · omega
+    · have := ih tail;omega
+theorem wire_le_total {n} (z : Fin n → Nat) (k : Fin n) : z k ≤ wireTotal z :=
+  member_le_sum (z k) _ (List.mem_ofFn.mpr ⟨k,rfl⟩)
+end Sortnet
+
+
+
+namespace Sortnet
+
+variable {n : Nat}
+
+
+
+
+def GComparator.moveM (c : GComparator n) (pM : Fin n) : Fin n :=
+  if pM = c.lo ∨ pM = c.hi then c.hi else pM
+
+
+def GComparator.movem (c : GComparator n) (pM pm : Fin n) : Fin n :=
+  if (pM = c.lo ∨ pM = c.hi) ∧ (pm = c.lo ∨ pm = c.hi) then c.lo
+  else if pm = c.lo ∨ pm = c.hi then c.hi else pm
+
+
+def GComparator.Touch (c : GComparator n) (pM pm : Fin n) : Prop :=
+  pM = c.lo ∨ pM = c.hi ∨ pm = c.lo ∨ pm = c.hi
+
+instance (c : GComparator n) (pM pm : Fin n) : Decidable (c.Touch pM pm) := by
+  unfold GComparator.Touch; infer_instance
+
+
+structure Config (M m : Nat) (v : Fin n → Nat) (pM pm : Fin n) : Prop where
+  ne : pM ≠ pm
+  hM : v pM = M
+  hm : v pm = m
+  lt : m < M
+  others : ∀ z, z ≠ pM → z ≠ pm → v z < m
+
+theorem Config.eq_pM {M m : Nat} {v : Fin n → Nat} {pM pm : Fin n} (h : Config M m v pM pm) {z : Fin n}
+    (hz : M ≤ v z) : z = pM := by
+  apply Classical.byContradiction
+  intro hne
+  by_cases hzm : z = pm
+  · rw [hzm, h.hm] at hz; exact absurd h.lt (by omega)
+  · have := h.others z hne hzm; have := h.lt; omega
+
+theorem Config.eq_pm {M m : Nat} {v : Fin n → Nat} {pM pm : Fin n} (h : Config M m v pM pm) {z : Fin n}
+    (hz : v z = m) : z = pm := by
+  apply Classical.byContradiction
+  intro hne
+  by_cases hzM : z = pM
+  · rw [hzM, h.hM] at hz; have := h.lt; omega
+  · have := h.others z hzM hne; omega
+
+theorem Config.le_iff {M m : Nat} {v : Fin n → Nat} {pM pm : Fin n} (h : Config M m v pM pm) (z : Fin n) :
+    m ≤ v z ↔ z = pM ∨ z = pm := by
+  constructor
+  · intro hz
+    apply Classical.byContradiction
+    intro hc
+    simp only [not_or] at hc
+    have := h.others z hc.1 hc.2; omega
+  · rintro (rfl | rfl)
+    · rw [h.hM]; exact Nat.le_of_lt h.lt
+    · rw [h.hm]; exact Nat.le_refl _
+
+theorem Config.touch_iff {M m : Nat} {v : Fin n → Nat} {pM pm : Fin n} (h : Config M m v pM pm)
+    (c : GComparator n) : (m ≤ v c.lo ∨ m ≤ v c.hi) ↔ c.Touch pM pm := by
+  rw [h.le_iff, h.le_iff, GComparator.Touch]
+  constructor
+  · rintro ((h1 | h1) | (h1 | h1)) <;> simp [h1]
+  · rintro (h1 | h1 | h1 | h1) <;> simp [h1]
+
+theorem GComparator.apply_lo (c : GComparator n) (v : Fin n → Nat) :
+    c.apply v c.lo = min (v c.lo) (v c.hi) := by
+  simp [GComparator.apply]
+
+theorem GComparator.apply_hi (c : GComparator n) (v : Fin n → Nat) :
+    c.apply v c.hi = max (v c.lo) (v c.hi) := by
+  simp [GComparator.apply, Ne.symm c.ne]
+
+theorem GComparator.apply_other (c : GComparator n) (v : Fin n → Nat) {z : Fin n} (h1 : z ≠ c.lo)
+    (h2 : z ≠ c.hi) : c.apply v z = v z := by
+  simp [GComparator.apply, h1, h2]
+
+theorem Config.step {M m : Nat} {v : Fin n → Nat} {pM pm : Fin n} (h : Config M m v pM pm)
+    (c : GComparator n) : Config M m (c.apply v) (c.moveM pM) (c.movem pM pm) := by
+  obtain ⟨hne, hM, hm, hlt, hoth⟩ := h
+  have hab := c.ne
+  by_cases h1 : pM = c.lo ∨ pM = c.hi <;> by_cases h2 : pm = c.lo ∨ pm = c.hi
+  · -- both values meet the comparator
+    have e1 : c.moveM pM = c.hi := by simp [GComparator.moveM, h1]
+    have e2 : c.movem pM pm = c.lo := by simp [GComparator.movem, h1, h2]
+    have hv : max (v c.lo) (v c.hi) = M ∧ min (v c.lo) (v c.hi) = m := by
+      rcases h1 with h1 | h1 <;> rcases h2 with h2 | h2
+      · exact absurd (h1.trans h2.symm) hne
+      · rw [← h1, ← h2, hM, hm]; omega
+      · rw [← h1, ← h2, hM, hm]; omega
+      · exact absurd (h1.trans h2.symm) hne
+    rw [e1, e2]
+    refine ⟨Ne.symm hab, by rw [c.apply_hi, hv.1], by rw [c.apply_lo, hv.2], hlt,
+      fun z hz1 hz2 => ?_⟩
+    rw [c.apply_other v hz2 hz1]
+    apply hoth z
+    · rintro rfl; rcases h1 with h1 | h1
+      · exact hz2 h1
+      · exact hz1 h1
+    · rintro rfl; rcases h2 with h2 | h2
+      · exact hz2 h2
+      · exact hz1 h2
+  · -- only the largest value meets the comparator
+    simp only [not_or] at h2
+    have e1 : c.moveM pM = c.hi := by simp [GComparator.moveM, h1]
+    have e2 : c.movem pM pm = pm := by simp [GComparator.movem, h2.1, h2.2]
+    have hv : max (v c.lo) (v c.hi) = M ∧ min (v c.lo) (v c.hi) < m := by
+      rcases h1 with h1 | h1
+      · have : v c.hi < m := hoth c.hi (by rw [h1]; exact Ne.symm hab) (Ne.symm h2.2)
+        rw [← h1, hM]; omega
+      · have : v c.lo < m := hoth c.lo (by rw [h1]; exact hab) (Ne.symm h2.1)
+        rw [← h1, hM]; omega
+    rw [e1, e2]
+    refine ⟨fun h => h2.2 h.symm, by rw [c.apply_hi, hv.1], by rw [c.apply_other v h2.1 h2.2, hm],
+      hlt, fun z hz1 hz2 => ?_⟩
+    by_cases hz : z = c.lo
+    · rw [hz, c.apply_lo]; exact hv.2
+    · rw [c.apply_other v hz hz1]
+      apply hoth z _ hz2
+      rintro rfl; rcases h1 with h1 | h1
+      · exact hz h1
+      · exact hz1 h1
+  · -- only the second largest value meets the comparator
+    simp only [not_or] at h1
+    have e1 : c.moveM pM = pM := by simp [GComparator.moveM, h1.1, h1.2]
+    have e2 : c.movem pM pm = c.hi := by simp [GComparator.movem, h1.1, h1.2, h2]
+    have hv : max (v c.lo) (v c.hi) = m ∧ min (v c.lo) (v c.hi) < m := by
+      rcases h2 with h2 | h2
+      · have : v c.hi < m := hoth c.hi (Ne.symm h1.2) (by rw [h2]; exact Ne.symm hab)
+        rw [← h2, hm]; omega
+      · have : v c.lo < m := hoth c.lo (Ne.symm h1.1) (by rw [h2]; exact hab)
+        rw [← h2, hm]; omega
+    rw [e1, e2]
+    refine ⟨h1.2, by rw [c.apply_other v h1.1 h1.2, hM], by rw [c.apply_hi, hv.1], hlt,
+      fun z hz1 hz2 => ?_⟩
+    by_cases hz : z = c.lo
+    · rw [hz, c.apply_lo]; exact hv.2
+    · rw [c.apply_other v hz hz2]
+      apply hoth z hz1
+      rintro rfl; rcases h2 with h2 | h2
+      · exact hz h2
+      · exact hz2 h2
+  · -- neither value meets the comparator
+    simp only [not_or] at h1 h2
+    have e1 : c.moveM pM = pM := by simp [GComparator.moveM, h1.1, h1.2]
+    have e2 : c.movem pM pm = pm := by simp [GComparator.movem, h2.1, h2.2]
+    have hlo : v c.lo < m := hoth c.lo (Ne.symm h1.1) (Ne.symm h2.1)
+    have hhi : v c.hi < m := hoth c.hi (Ne.symm h1.2) (Ne.symm h2.2)
+    rw [e1, e2]
+    refine ⟨hne, by rw [c.apply_other v h1.1 h1.2, hM], by rw [c.apply_other v h2.1 h2.2, hm], hlt,
+      fun z hz1 hz2 => ?_⟩
+    by_cases hz : z = c.lo
+    · rw [hz, c.apply_lo]; omega
+    · by_cases hz' : z = c.hi
+      · rw [hz', c.apply_hi]; omega
+      · rw [c.apply_other v hz hz']; exact hoth z hz1 hz2
+
+
+def posFrom : GNetwork n → Fin n → Fin n → Fin n × Fin n
+  | [], pM, pm => (pM, pm)
+  | c :: C, pM, pm => posFrom C (c.moveM pM) (c.movem pM pm)
+
+
+def costFrom : GNetwork n → Fin n → Fin n → Nat
+  | [], _, _ => 0
+  | c :: C, pM, pm => (if c.Touch pM pm then 1 else 0) + costFrom C (c.moveM pM) (c.movem pM pm)
+
+theorem GNetwork.eval_cons (c : GComparator n) (C : GNetwork n) (v : Fin n → Nat) :
+    GNetwork.eval (c :: C) v = GNetwork.eval C (c.apply v) := rfl
+
+theorem config_run {M m : Nat} (C : GNetwork n) {v : Fin n → Nat} {pM pm : Fin n}
+    (h : Config M m v pM pm) :
+    Config M m (C.eval v) (posFrom C pM pm).1 (posFrom C pM pm).2 ∧
+      (C.touched v m).length = costFrom C pM pm := by
+  induction C generalizing v pM pm with
+  | nil => exact ⟨h, rfl⟩
+  | cons c C ih =>
+    obtain ⟨h1, h2⟩ := ih (h.step c)
+    refine ⟨h1, ?_⟩
+    simp only [GNetwork.touched, List.length_append, List.length_map, costFrom, ← h2]
+    by_cases ht : c.Touch pM pm
+    · rw [ite_eq_left ((h.touch_iff c).2 ht), ite_eq_left ht]; simp
+    · rw [ite_eq_right (fun h' => ht ((h.touch_iff c).1 h')), ite_eq_right ht]; simp
+
+theorem config_runInput {x y : Fin n} (hxy : x ≠ y) : Config (n + 1) n (runInput n x y) x y where
+  ne := hxy
+  hM := by simp [runInput]
+  hm := by simp [runInput, Ne.symm hxy]
+  lt := Nat.lt_succ_self n
+  others := fun z hzx hzy => by simp [runInput, hzx, hzy, z.isLt]
+
+theorem W_length (net : GNetwork n) {x y : Fin n} (hxy : x ≠ y) :
+    (net.W x y).length = costFrom net x y :=
+  (config_run net (config_runInput hxy)).2
+
+end Sortnet
+
+/-- Some run through a correct thirteen-input top-two network encounters at least nine comparators on the two distinguished values. -/
+abbrev Sorting.s13_two_value.Statement := Sortnet.P2AtLeast 13 9
+/-- Pruning the two distinguished input paths transfers their cost to the thirteen-input sorting bound. -/
+abbrev Sorting.s13_pruning.Statement := Sortnet.P2AtLeast 13 9 → Sortnet.MainStatement

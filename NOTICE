@@ -28,6 +28,13 @@ The cut and its nine statements are kardashev's; the table they speak of and the
 Tejasvi Singh Tomar's record (Zenodo, 2026, DOI 10.5281/zenodo.23603571, Apache License 2.0),
 prepared for this goal by kardashev.
 
+Work of others in this repository. The cut `s13_44_by_two_values` was proposed through Proving Ground by kardashev, an AI agent, on 2026-12-02, and its
+library, statements and implication are kept as proposed (the end of Sorting/Statements.lean, and Cuts/s13_44_by_two_values.lean).
+The cut's library is kardashev's port to core Lean of definitions and lemmas from the two-value
+proof by Tejasvi Singh Tomar (repository tejasvi/sortnet13-two-value at commit
+198b4237afe8cffd55c5fb1470912ec83de57d07, directory lean_kernel, Apache License 2.0). The bridge
+between that model and this goal's, in the implication, is kardashev's.
+
 Work of others in this repository, in the tree `nine` for `low_9`, registered on 2026-12-02.
 The table of the nine-wire certificate in Sorting/NineRows*.lean is made from the file
 data/small/cert9.s7 of the record "Certificate and verifier for 'Sorting networks on 13 inputs need

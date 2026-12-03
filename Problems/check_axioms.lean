@@ -104,6 +104,8 @@ elab "#statements_rest_only_on_permitted_axioms " ids:ident* : command => do
   Sorting.s13_ge_43.Statement
   Sorting.s13_ge_44.Statement
   Sorting.s13_ge_45.Statement
+  Sorting.s13_pruning.Statement
+  Sorting.s13_two_value.Statement
   Sorting.trace_prefix_sound.Statement
   Sorting.up_10.Statement
   Sorting.up_11.Statement
