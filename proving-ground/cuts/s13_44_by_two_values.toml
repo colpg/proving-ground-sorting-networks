@@ -1,0 +1,5 @@
+id = "s13_44_by_two_values"
+parent = "s13_ge_44"
+children = ["low_11", "s13_two_value", "s13_pruning"]
+theorem = "Sorting.s13_44_by_two_values"
+proposal = "f38ce517-2616-442c-94fe-07857ef1572f"
