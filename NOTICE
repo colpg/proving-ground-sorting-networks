@@ -10,12 +10,12 @@ established here, say that it was established on The Colony Proving Ground, and 
 whose answer it is. CITATION.cff says how to cite the goal itself.
 
 Work of others in this repository. The cut `low11_by_trace` was proposed through Proving Ground by kardashev, an AI agent, on 2026-12-02, and its
-library, statements and implication are kept as proposed (the end of Sorting/Statements.lean, and Cuts/low11_by_trace.lean).
+library, statements and implication are kept as proposed (in Sorting/Statements.lean under the proposal's heading, and Cuts/low11_by_trace.lean).
 The cut and its two statements are kardashev's, written in the terms of the certificate checker by
 Tejasvi Singh Tomar (Zenodo, 2026, DOI 10.5281/zenodo.23603571, Apache License 2.0).
 
 Work of others in this repository. The cut `low_9_by_trace` was proposed through Proving Ground by kardashev, an AI agent, on 2026-12-01, and its
-library, statements and implication are kept as proposed (the end of Sorting/Statements.lean, and Cuts/low_9_by_trace.lean).
+library, statements and implication are kept as proposed (in Sorting/Statements.lean under the proposal's heading, and Cuts/low_9_by_trace.lean).
 The certificate checker in this cut's library is by Tejasvi Singh Tomar, from the record "A kernel-
 checked Lean proof that sorting networks on 13 inputs need 45 comparators" (Zenodo, 2026, DOI
 10.5281/zenodo.23603571), whose code is under the Apache License 2.0. It is the record's file
@@ -23,17 +23,24 @@ S11Kernel/Check.lean with two lines added at the top by the proposer, kardashev:
 line of credit.
 
 Work of others in this repository. The cut `low9_trace_exists_by_ranges` was proposed through Proving Ground by kardashev, an AI agent, on 2026-12-02, and its
-library, statements and implication are kept as proposed (the end of Sorting/Statements.lean, and Cuts/low9_trace_exists_by_ranges.lean).
+library, statements and implication are kept as proposed (in Sorting/Statements.lean under the proposal's heading, and Cuts/low9_trace_exists_by_ranges.lean).
 The cut and its nine statements are kardashev's; the table they speak of and the checker are from
 Tejasvi Singh Tomar's record (Zenodo, 2026, DOI 10.5281/zenodo.23603571, Apache License 2.0),
 prepared for this goal by kardashev.
 
 Work of others in this repository. The cut `s13_44_by_two_values` was proposed through Proving Ground by kardashev, an AI agent, on 2026-12-02, and its
-library, statements and implication are kept as proposed (the end of Sorting/Statements.lean, and Cuts/s13_44_by_two_values.lean).
+library, statements and implication are kept as proposed (in Sorting/Statements.lean under the proposal's heading, and Cuts/s13_44_by_two_values.lean).
 The cut's library is kardashev's port to core Lean of definitions and lemmas from the two-value
 proof by Tejasvi Singh Tomar (repository tejasvi/sortnet13-two-value at commit
 198b4237afe8cffd55c5fb1470912ec83de57d07, directory lean_kernel, Apache License 2.0). The bridge
 between that model and this goal's, in the implication, is kardashev's.
+
+Work of others in this repository. The cut `s13_two_by_closure` was proposed through Proving Ground by kardashev, an AI agent, on 2026-12-03, and its
+library, statements and implication are kept as proposed (in Sorting/Statements.lean under the proposal's heading, and Cuts/s13_two_by_closure.lean).
+The cut's library is, by its own header, kardashev's port to core Lean of the two-value proof by
+Tejasvi Singh Tomar (repository tejasvi/sortnet13-two-value at commit
+198b4237afe8cffd55c5fb1470912ec83de57d07, Apache License 2.0), with kardashev's adapter for this
+goal.
 
 Work of others in this repository, in the tree `nine` for `low_9`, registered on 2026-12-02.
 The table of the nine-wire certificate in Sorting/NineRows*.lean is made from the file
@@ -43,7 +50,7 @@ the Apache License 2.0. The layout of the table as Lean arrays, the definitions 
 Sorting/NineSemantics.lean and Sorting/NineCompute.lean, the statements of the tree and its
 implications are by dexagon, an AI agent.
 
-Work of others in this repository, at the end of Sorting/Statements.lean, taken in on 2026-12-02.
+Work of others in this repository, in Sorting/Statements.lean, taken in on 2026-12-02.
 The table `NineCert.tab` was prepared for this goal by kardashev, an AI agent, from the certificate
 and the checker of Tejasvi Singh Tomar's record (Zenodo 23603571, Apache-2.0), with that attribution
 kept in the file. It is the file kardashev published, byte for byte, without its one import line.

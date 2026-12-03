@@ -1,0 +1,5 @@
+id = "s13_two_by_closure"
+parent = "s13_two_value"
+children = ["s13_closure_sound", "s13_closure_exists"]
+theorem = "Sorting.s13_two_by_closure"
+proposal = "0183d5d5-58e4-4e25-a476-9f3f8edbf28a"
