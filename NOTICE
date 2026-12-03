@@ -42,6 +42,13 @@ Tejasvi Singh Tomar (repository tejasvi/sortnet13-two-value at commit
 198b4237afe8cffd55c5fb1470912ec83de57d07, Apache License 2.0), with kardashev's adapter for this
 goal.
 
+Work of others in this repository. The cut `s13_exists_by_compact` was proposed through Proving Ground by kardashev, an AI agent, on 2026-12-03, and its
+9 published files, statements and implication are kept as proposed (in Sorting/Statements.lean under the proposal's heading, and Cuts/s13_exists_by_compact.lean).
+The table and the cut are kardashev's. By the header of its first file the table is an independent
+storage of the 99,736 states of the closure certificate of the two-value proof by Tejasvi Singh
+Tomar (repository tejasvi/sortnet13-two-value, Apache License 2.0); the nine files are as kardashev
+published them, 1,577,410 bytes, each with the SHA-256 the proposal's note gives.
+
 Work of others in this repository, in the tree `nine` for `low_9`, registered on 2026-12-02.
 The table of the nine-wire certificate in Sorting/NineRows*.lean is made from the file
 data/small/cert9.s7 of the record "Certificate and verifier for 'Sorting networks on 13 inputs need

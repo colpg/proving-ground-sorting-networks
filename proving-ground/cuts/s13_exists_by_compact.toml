@@ -1,0 +1,5 @@
+id = "s13_exists_by_compact"
+parent = "s13_closure_exists"
+children = ["s13_compact_start", "s13_compact_ranges"]
+theorem = "Sorting.s13_exists_by_compact"
+proposal = "40f506a9-8e00-4a0c-97bc-a92d56dc4265"

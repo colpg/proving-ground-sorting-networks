@@ -103,6 +103,8 @@ elab "#statements_rest_only_on_permitted_axioms " ids:ident* : command => do
   Sorting.nine_witness_sound.Statement
   Sorting.s13_closure_exists.Statement
   Sorting.s13_closure_sound.Statement
+  Sorting.s13_compact_ranges.Statement
+  Sorting.s13_compact_start.Statement
   Sorting.s13_ge_43.Statement
   Sorting.s13_ge_44.Statement
   Sorting.s13_ge_45.Statement
